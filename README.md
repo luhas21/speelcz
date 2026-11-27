@@ -25,8 +25,9 @@ docs/                provozní a release dokumentace
 3. Aktivuj šablonu v administraci WordPressu.
 4. V kořeni repozitáře spusť `npm install` a `npm run lint`.
 5. Pro frontend build použij `npm run build`; výstup se ukládá do `theme/speelcz/assets/dist/`.
+6. Pro stage aktualizace slouží větev `stage`; stabilní produkční vydání se vytváří tagem `vMAJOR.MINOR.PATCH`.
 
-Podrobný postup pro stage, release a migraci je v [docs/workflow.md](docs/workflow.md).
+Podrobný postup pro stage, release a migraci je v [docs/workflow.md](docs/workflow.md). Historie změn šablony je v [theme/speelcz/CHANGELOG.md](theme/speelcz/CHANGELOG.md).
 
 ## Stav projektu
 
