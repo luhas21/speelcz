@@ -1,9 +1,6 @@
 /** @type {import('browser-sync').Options} */
 module.exports = {
-  proxy: {
-    target: 'https://speelcz.local',
-    secure: false,
-  },
+  proxy: 'https://speelcz.local',
   port: 3000,
   open: true,
   notify: false,
