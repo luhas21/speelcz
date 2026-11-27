@@ -1,9 +1,14 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { InspectorControls, RichText, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, ColorPalette } from '@wordpress/components';
+import { PanelBody, ColorPalette, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 const blockName = 'speelcz/hero';
+const textAlignmentClasses = {
+  left: 'text-left',
+  center: 'text-center',
+  right: 'text-right',
+};
 
 registerBlockType(blockName, {
   title: __('SPEEL Hero', 'speelcz'),
@@ -18,10 +23,12 @@ registerBlockType(blockName, {
     eyebrowColor: { type: 'string', default: '#fdba74' },
     headingColor: { type: 'string', default: '#ffffff' },
     textColor: { type: 'string', default: '#cbd5e1' },
+    textAlign: { type: 'string', default: 'left' },
   },
   edit: ({ attributes, setAttributes }) => {
+    const textAlignmentClass = textAlignmentClasses[attributes.textAlign] || textAlignmentClasses.left;
     const blockProps = useBlockProps({
-      className: 'px-8 py-12 md:px-12 md:py-20',
+      className: `${textAlignmentClass} px-8 py-12 md:px-12 md:py-20`,
       style: { backgroundColor: attributes.backgroundColor },
     });
 
@@ -52,6 +59,16 @@ registerBlockType(blockName, {
               value={attributes.textColor}
               onChange={(textColor) => setAttributes({ textColor })}
               clearable={false}
+            />
+            <SelectControl
+              label={__('Zarovnání textů', 'speelcz')}
+              value={attributes.textAlign}
+              options={[
+                { label: __('Vlevo', 'speelcz'), value: 'left' },
+                { label: __('Na střed', 'speelcz'), value: 'center' },
+                { label: __('Vpravo', 'speelcz'), value: 'right' },
+              ]}
+              onChange={(textAlign) => setAttributes({ textAlign })}
             />
           </PanelBody>
         </InspectorControls>
@@ -85,8 +102,9 @@ registerBlockType(blockName, {
     );
   },
   save: ({ attributes }) => {
+    const textAlignmentClass = textAlignmentClasses[attributes.textAlign] || textAlignmentClasses.left;
     const blockProps = useBlockProps.save({
-      className: 'px-8 py-12 md:px-12 md:py-20',
+      className: `${textAlignmentClass} px-8 py-12 md:px-12 md:py-20`,
       style: { backgroundColor: attributes.backgroundColor },
     });
 
