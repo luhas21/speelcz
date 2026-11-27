@@ -7,6 +7,20 @@
 - Databáze, uploady a `wp-config.php` zůstávají mimo Git.
 - Před předáním změny ověřit úvodní stránku, responzivitu, menu, formuláře a konzoli prohlížeče.
 
+### Watch a BrowserSync
+
+V terminálu v kořeni repozitáře spusť watcher s doménou zobrazenou v LocalWP:
+
+```bash
+BROWSERSYNC_PROXY=http://speelcz.local npm run watch
+```
+
+BrowserSync otevře vlastní adresu, obvykle `http://localhost:3000`, a proxyuje přes ni LocalWP. Po uložení PHP, CSS nebo JavaScriptu proběhne automatický reload nebo CSS inject. Pokud LocalWP používá HTTPS, použij jeho HTTPS adresu:
+
+```bash
+BROWSERSYNC_PROXY=https://speelcz.local npm run watch
+```
+
 ## Figma → implementace
 
 Figma exporty a rozhodnutí k designu ukládat do samostatného projektového prostoru; do repozitáře patří pouze finální optimalizované assety použité šablonou. Před implementací každé větší části doplnit odpovídající URL nebo ID návrhu do issue/PR.

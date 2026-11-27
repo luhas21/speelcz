@@ -24,7 +24,7 @@ docs/                provozní a release dokumentace
 2. Do `wp-content/themes/` vlož nebo symlinkuj `theme/speelcz/`.
 3. Aktivuj šablonu v administraci WordPressu.
 4. V kořeni repozitáře spusť `npm install`.
-5. Pro průběžný vývoj spusť `npm run watch`; JavaScript bloků a Tailwind CSS se budou automaticky překládat do `theme/speelcz/assets/dist/`.
+5. Pro průběžný vývoj spusť `BROWSERSYNC_PROXY=http://speelcz.local npm run watch`; JavaScript bloků a Tailwind CSS se budou automaticky překládat do `theme/speelcz/assets/dist/` a BrowserSync otevře proxy s automatickým obnovením.
 6. Pro jednorázový build použij `npm run build`, pro kontrolu `npm run lint`.
 7. Pro stage aktualizace slouží větev `stage`; stabilní produkční vydání se vytváří tagem `vMAJOR.MINOR.PATCH`.
 
