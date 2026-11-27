@@ -39,7 +39,8 @@ function speelcz_github_update_theme($transient) {
 	}
 
 	$current_theme = wp_get_theme(SPEELCZ_GITHUB_THEME_SLUG);
-	if (version_compare($release['version'], $current_theme->get('Version'), '<=')) {
+	$channel = defined('SPEELCZ_UPDATE_CHANNEL') && SPEELCZ_UPDATE_CHANNEL === 'stage' ? 'stage' : 'stable';
+	if (! speelcz_github_is_newer_version($release['version'], $current_theme->get('Version'), $channel)) {
 		return $transient;
 	}
 
@@ -53,6 +54,25 @@ function speelcz_github_update_theme($transient) {
 	];
 
 	return $transient;
+}
+
+/**
+ * Compare stable and stage versions. Stage builds must be able to update a
+ * stable base version, for example 0.1.0 -> 0.1.0-stage.4.
+ */
+function speelcz_github_is_newer_version(string $new_version, string $current_version, string $channel): bool {
+	if ($channel !== 'stage' || preg_match('/^(.+)-stage\.(\d+)$/', $new_version, $new_match) !== 1) {
+		return version_compare($new_version, $current_version, '>');
+	}
+
+	if (preg_match('/^(.+)-stage\.(\d+)$/', $current_version, $current_match) === 1) {
+		if (version_compare($new_match[1], $current_match[1], '>')) {
+			return true;
+		}
+		return $new_match[1] === $current_match[1] && (int) $new_match[2] > (int) $current_match[2];
+	}
+
+	return version_compare($new_match[1], $current_version, '>=');
 }
 
 /**
