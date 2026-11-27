@@ -1,0 +1,38 @@
+/*
+Theme Name: SPEEL PRAHA
+Theme URI: https://speel.cz/
+Author: SPEEL PRAHA s.r.o.
+Description: Vlastní WordPress šablona pro web společnosti SPEEL PRAHA s.r.o.
+Version: 0.1.0
+Requires at least: 6.4
+Requires PHP: 8.1
+Text Domain: speelcz
+*/
+
+:root {
+  --speel-color-text: #17212b;
+  --speel-color-background: #ffffff;
+  --speel-color-accent: #e65b2a;
+  --speel-color-muted: #65717d;
+  --speel-content-width: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--speel-color-text);
+  background: var(--speel-color-background);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; }
+.site-header, .site-footer { padding: 1.5rem; }
+.site-header__inner, .site-footer__inner, .site-main__inner {
+  width: min(100%, var(--speel-content-width));
+  margin: 0 auto;
+}
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.site-brand { font-weight: 700; text-decoration: none; }
+.site-main__inner { padding: 4rem 1.5rem; }
+.site-footer { color: var(--speel-color-muted); border-top: 1px solid #e6e9ec; }

@@ -1,0 +1,15 @@
+{
+  "name": "speelcz-wordpress-theme",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Development tooling for the SPEEL PRAHA WordPress theme",
+  "scripts": {
+    "build": "mkdir -p theme/speelcz/assets/dist && cp theme/speelcz/assets/src/* theme/speelcz/assets/dist/ 2>/dev/null || true",
+    "lint": "npm run lint:php && npm run lint:js",
+    "lint:php": "php -l theme/speelcz/functions.php && find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l",
+    "lint:js": "node --check theme/speelcz/assets/src/js/main.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

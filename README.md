@@ -1,0 +1,34 @@
+# SPEEL PRAHA — WordPress šablona
+
+Vývojový repozitář pro nový web společnosti SPEEL PRAHA s.r.o.
+
+## Cíle projektu
+
+- návrh a vizuální podklady: Figma;
+- vývoj a lokální kontrola: LocalWP;
+- prezentace a akceptace: `stage.speel.cz`;
+- produkce: hlavní doména společnosti;
+- aktualizace produkce: standardní aktualizace WordPress šablony z GitHub release.
+
+## Struktura
+
+```text
+theme/speelcz/       vlastní WordPress šablona
+docs/                provozní a release dokumentace
+.github/workflows/   automatická kontrola a build release balíčku
+```
+
+## Lokální vývoj
+
+1. Vytvoř web v LocalWP a jako veřejný adresář použij WordPress instalaci.
+2. Do `wp-content/themes/` vlož nebo symlinkuj `theme/speelcz/`.
+3. Aktivuj šablonu v administraci WordPressu.
+4. V kořeni repozitáře spusť `npm install` a `npm run lint`.
+5. Pro frontend build použij `npm run build`; výstup se ukládá do `theme/speelcz/assets/dist/`.
+
+Podrobný postup pro stage, release a migraci je v [docs/workflow.md](docs/workflow.md).
+
+## Stav projektu
+
+Repozitář obsahuje technický starter šablony. Obsah, Figma exporty, branding, navigace,
+formuláře a integrační údaje se doplní během návrhu a implementace.
