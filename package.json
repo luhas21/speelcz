@@ -10,7 +10,7 @@
     "watch": "concurrently -k \"npm:watch:js\" \"npm:watch:css\" \"npm:watch:browser\"",
     "watch:js": "WATCHPACK_POLLING=true wp-scripts start --webpack-src-dir=theme/speelcz/assets/src --output-path=theme/speelcz/assets/dist",
     "watch:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --watch",
-    "watch:browser": "browser-sync start --proxy \"${BROWSERSYNC_PROXY:-http://speelcz.local}\" --files \"theme/**/*.php\" \"theme/speelcz/assets/dist/**/*.{css,js}\" --no-notify --open",
+    "watch:browser": "browser-sync start --config browsersync.config.js",
     "lint": "npm run lint:php && npm run lint:js",
     "lint:php": "php -l theme/speelcz/functions.php && find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l",
     "lint:js": "node --check theme/speelcz/assets/src/js/main.js && wp-scripts build --webpack-src-dir=theme/speelcz/assets/src --output-path=/tmp/speelcz-build"

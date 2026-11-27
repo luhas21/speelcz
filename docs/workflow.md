@@ -9,17 +9,15 @@
 
 ### Watch a BrowserSync
 
-V terminálu v kořeni repozitáře spusť watcher s doménou zobrazenou v LocalWP:
+V terminálu v kořeni repozitáře spusť watcher:
 
 ```bash
-BROWSERSYNC_PROXY=http://speelcz.local npm run watch
+npm run watch
 ```
 
-BrowserSync otevře vlastní adresu, obvykle `http://localhost:3000`, a proxyuje přes ni LocalWP. Po uložení PHP, CSS nebo JavaScriptu proběhne automatický reload nebo CSS inject. Pokud LocalWP používá HTTPS, použij jeho HTTPS adresu:
-
-```bash
-BROWSERSYNC_PROXY=https://speelcz.local npm run watch
-```
+BrowserSync je nastavený na `https://speelcz.local` a otevře vlastní adresu,
+obvykle `http://localhost:3000`, přes kterou proxyuje LocalWP. Po uložení PHP,
+CSS nebo JavaScriptu proběhne automatický reload nebo CSS inject.
 
 ## Figma → implementace
 
