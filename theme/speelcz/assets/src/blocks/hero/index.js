@@ -1,5 +1,6 @@
 import { registerBlockType } from '@wordpress/blocks';
-import { RichText, useBlockProps } from '@wordpress/block-editor';
+import { InspectorControls, RichText, useBlockProps } from '@wordpress/block-editor';
+import { PanelBody, ColorPalette } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 const blockName = 'speelcz/hero';
@@ -13,14 +14,27 @@ registerBlockType(blockName, {
     eyebrow: { type: 'string', source: 'html', selector: '.speelcz-hero__eyebrow' },
     heading: { type: 'string', source: 'html', selector: 'h1' },
     text: { type: 'string', source: 'html', selector: '.speelcz-hero__text' },
+    backgroundColor: { type: 'string', default: '#0f172a' },
   },
   edit: ({ attributes, setAttributes }) => {
     const blockProps = useBlockProps({
-      className: 'bg-slate-900 px-8 py-12 text-white md:px-12 md:py-20',
+      className: 'px-8 py-12 text-white md:px-12 md:py-20',
+      style: { backgroundColor: attributes.backgroundColor },
     });
 
     return (
-      <section {...blockProps}>
+      <>
+        <InspectorControls>
+          <PanelBody title={__('Vzhled hero bloku', 'speelcz')} initialOpen={true}>
+            <ColorPalette
+              label={__('Barva pozadí', 'speelcz')}
+              value={attributes.backgroundColor}
+              onChange={(backgroundColor) => setAttributes({ backgroundColor })}
+              clearable={false}
+            />
+          </PanelBody>
+        </InspectorControls>
+        <section {...blockProps}>
         <RichText
           tagName="p"
           className="speelcz-hero__eyebrow mb-4 text-sm font-semibold uppercase tracking-widest text-orange-300"
@@ -42,12 +56,14 @@ registerBlockType(blockName, {
           onChange={(text) => setAttributes({ text })}
           placeholder={__('Krátké vysvětlení nabídky nebo hlavního sdělení.', 'speelcz')}
         />
-      </section>
+        </section>
+      </>
     );
   },
   save: ({ attributes }) => {
     const blockProps = useBlockProps.save({
-      className: 'bg-slate-900 px-8 py-12 text-white md:px-12 md:py-20',
+      className: 'px-8 py-12 text-white md:px-12 md:py-20',
+      style: { backgroundColor: attributes.backgroundColor },
     });
 
     return (
