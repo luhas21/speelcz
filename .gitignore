@@ -11,6 +11,7 @@ wp-content/cache/
 node_modules/
 vendor/
 dist/
+theme/speelcz/assets/dist/
 build/
 *.zip
 

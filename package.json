@@ -4,12 +4,22 @@
   "version": "0.1.0",
   "description": "Development tooling for the SPEEL PRAHA WordPress theme",
   "scripts": {
-    "build": "mkdir -p theme/speelcz/assets/dist && cp theme/speelcz/assets/src/* theme/speelcz/assets/dist/ 2>/dev/null || true",
+    "build": "npm run build:js && npm run build:css",
+    "build:js": "wp-scripts build --webpack-src-dir=theme/speelcz/assets/src --output-path=theme/speelcz/assets/dist",
+    "build:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --minify",
+    "watch": "concurrently -k \"npm:watch:js\" \"npm:watch:css\"",
+    "watch:js": "WATCHPACK_POLLING=true wp-scripts start --webpack-src-dir=theme/speelcz/assets/src --output-path=theme/speelcz/assets/dist",
+    "watch:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --watch",
     "lint": "npm run lint:php && npm run lint:js",
     "lint:php": "php -l theme/speelcz/functions.php && find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l",
-    "lint:js": "node --check theme/speelcz/assets/src/js/main.js"
+    "lint:js": "node --check theme/speelcz/assets/src/js/main.js && wp-scripts build --webpack-src-dir=theme/speelcz/assets/src --output-path=/tmp/speelcz-build"
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0",
+    "concurrently": "^9.0.0",
+    "tailwindcss": "^3.4.17"
   }
 }

@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --speel-color-text: #17212b;
+    --speel-color-background: #ffffff;
+    --speel-color-accent: #e65b2a;
+    --speel-color-muted: #65717d;
+    --speel-content-width: 1180px;
+  }
+
+  body {
+    @apply antialiased;
+  }
+}

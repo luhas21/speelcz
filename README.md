@@ -23,13 +23,14 @@ docs/                provozní a release dokumentace
 1. Vytvoř web v LocalWP a jako veřejný adresář použij WordPress instalaci.
 2. Do `wp-content/themes/` vlož nebo symlinkuj `theme/speelcz/`.
 3. Aktivuj šablonu v administraci WordPressu.
-4. V kořeni repozitáře spusť `npm install` a `npm run lint`.
-5. Pro frontend build použij `npm run build`; výstup se ukládá do `theme/speelcz/assets/dist/`.
-6. Pro stage aktualizace slouží větev `stage`; stabilní produkční vydání se vytváří tagem `vMAJOR.MINOR.PATCH`.
+4. V kořeni repozitáře spusť `npm install`.
+5. Pro průběžný vývoj spusť `npm run watch`; JavaScript bloků a Tailwind CSS se budou automaticky překládat do `theme/speelcz/assets/dist/`.
+6. Pro jednorázový build použij `npm run build`, pro kontrolu `npm run lint`.
+7. Pro stage aktualizace slouží větev `stage`; stabilní produkční vydání se vytváří tagem `vMAJOR.MINOR.PATCH`.
 
 Podrobný postup pro stage, release a migraci je v [docs/workflow.md](docs/workflow.md). Historie změn šablony je v [theme/speelcz/CHANGELOG.md](theme/speelcz/CHANGELOG.md).
 
 ## Stav projektu
 
-Repozitář obsahuje technický starter šablony. Obsah, Figma exporty, branding, navigace,
-formuláře a integrační údaje se doplní během návrhu a implementace.
+Repozitář obsahuje technický starter šablony, Gutenberg build a první ukázkový `SPEEL Hero` blok.
+Obsah, Figma exporty, branding, navigace, formuláře a integrační údaje se doplní během návrhu a implementace.
