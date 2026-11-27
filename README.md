@@ -30,6 +30,9 @@ docs/                provozní a release dokumentace
 
 Podrobný postup pro stage, release a migraci je v [docs/workflow.md](docs/workflow.md). Historie změn šablony je v [theme/speelcz/CHANGELOG.md](theme/speelcz/CHANGELOG.md).
 
+Pravidla agentického vývoje a automatických kontrol jsou v [AGENTS.md](AGENTS.md)
+a [docs/quality-gates.md](docs/quality-gates.md).
+
 ## Stav projektu
 
 Repozitář obsahuje technický starter šablony, Gutenberg build a první ukázkový `SPEEL Hero` blok.
