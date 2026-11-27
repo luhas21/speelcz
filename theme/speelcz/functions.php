@@ -71,6 +71,127 @@ function speelcz_register_blocks(): void {
 }
 add_action('init', 'speelcz_register_blocks');
 
+/**
+ * Register the GitHub update channel for this active theme.
+ *
+ * WordPress does not natively check arbitrary GitHub releases. The updater is
+ * kept in the theme so the site needs no companion plugin. It only runs while
+ * this theme is active, which is the intended production setup.
+ */
+const SPEELCZ_THEME_GITHUB_REPOSITORY = 'luhas21/speelcz';
+const SPEELCZ_THEME_SLUG = 'speelcz';
+
+add_filter('pre_set_site_transient_update_themes', 'speelcz_theme_github_update');
+
+/**
+ * Add the newest matching GitHub release to WordPress theme updates.
+ *
+ * @param object|false $transient Theme update transient.
+ * @return object|false
+ */
+function speelcz_theme_github_update($transient) {
+	if (! is_object($transient) || ! isset($transient->checked[SPEELCZ_THEME_SLUG])) {
+		return $transient;
+	}
+
+	$channel = defined('SPEELCZ_UPDATE_CHANNEL') && SPEELCZ_UPDATE_CHANNEL === 'stage' ? 'stage' : 'stable';
+	$release = speelcz_theme_github_release($channel);
+	if (! $release || ! isset($release['version'], $release['package'])) {
+		return $transient;
+	}
+
+	$current_theme = wp_get_theme(SPEELCZ_THEME_SLUG);
+	if (! speelcz_theme_is_newer_version($release['version'], $current_theme->get('Version'), $channel)) {
+		return $transient;
+	}
+
+	$transient->response[SPEELCZ_THEME_SLUG] = [
+		'theme' => SPEELCZ_THEME_SLUG,
+		'new_version' => $release['version'],
+		'url' => $release['url'],
+		'package' => $release['package'],
+		'requires' => '6.4',
+		'requires_php' => '8.1',
+	];
+
+	return $transient;
+}
+
+/**
+ * Fetch and cache the newest stable or stage release.
+ *
+ * @return array<string, string>|null
+ */
+function speelcz_theme_github_release(string $channel): ?array {
+	$cache_key = 'speelcz_theme_github_release_' . $channel;
+	$cached = get_site_transient($cache_key);
+	if (is_array($cached)) {
+		return $cached;
+	}
+
+	$response = wp_remote_get(
+		'https://api.github.com/repos/' . SPEELCZ_THEME_GITHUB_REPOSITORY . '/releases?per_page=30',
+		[
+			'timeout' => 8,
+			'headers' => [
+				'Accept' => 'application/vnd.github+json',
+				'User-Agent' => 'SPEEL-PRAHA-WordPress-Theme',
+			],
+		]
+	);
+
+	if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
+		return null;
+	}
+
+	$releases = json_decode(wp_remote_retrieve_body($response), true);
+	if (! is_array($releases)) {
+		return null;
+	}
+
+	foreach ($releases as $release) {
+		if (! is_array($release) || ! empty($release['draft'])) {
+			continue;
+		}
+		$is_stage = ! empty($release['prerelease']);
+		if (($channel === 'stage') !== $is_stage || empty($release['assets'])) {
+			continue;
+		}
+
+		foreach ($release['assets'] as $asset) {
+			$name = is_array($asset) && isset($asset['name']) ? (string) $asset['name'] : '';
+			if (preg_match('/^speelcz-theme-(.+)\.zip$/', $name, $matches) !== 1) {
+				continue;
+			}
+
+			$result = [
+				'version' => sanitize_text_field($matches[1]),
+				'package' => esc_url_raw((string) $asset['browser_download_url']),
+				'url' => esc_url_raw((string) $release['html_url']),
+			];
+			set_site_transient($cache_key, $result, 5 * MINUTE_IN_SECONDS);
+			return $result;
+		}
+	}
+
+	return null;
+}
+
+function speelcz_theme_is_newer_version(string $new_version, string $current_version, string $channel): bool {
+	if ($channel !== 'stage' || preg_match('/^(.+)-stage\.(\d+)$/', $new_version, $new_match) !== 1) {
+		return version_compare($new_version, $current_version, '>');
+	}
+
+	if (preg_match('/^(.+)-stage\.(\d+)$/', $current_version, $current_match) === 1) {
+		if (version_compare($new_match[1], $current_match[1], '>')) {
+			return true;
+		}
+		return $new_match[1] === $current_match[1] && (int) $new_match[2] > (int) $current_match[2];
+	}
+
+	return version_compare($new_match[1], $current_version, '>=');
+}
+
 function speelcz_content_width(): void {
 	$GLOBALS['content_width'] = 1180;
 }

@@ -27,7 +27,7 @@ jobs:
             exit 1
           fi
       - name: PHP syntax
-        run: find theme/speelcz plugins -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Build and lint
         run: npm run lint && npm run build
       - name: Audit production dependencies

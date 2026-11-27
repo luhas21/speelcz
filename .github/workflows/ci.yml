@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 20
       - name: Validate PHP files
-        run: find theme/speelcz plugins -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Validate JavaScript
         run: node --check theme/speelcz/assets/src/js/main.js
       - name: Check versions are aligned
@@ -41,18 +41,14 @@ jobs:
         id: build
         run: |
           BASE_VERSION=$(awk '/^Version:/{print $2; exit}' theme/speelcz/style.css)
-          VERSION="${BASE_VERSION}-stage.${GITHUB_RUN_NUMBER}"
+          IFS=. read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
+          STAGE_BASE_VERSION="${MAJOR}.${MINOR}.$((PATCH + 1))"
+          VERSION="${STAGE_BASE_VERSION}-stage.${GITHUB_RUN_NUMBER}"
           mkdir -p build/stage
           cp -R theme/speelcz build/stage/speelcz
           sed -i "s/^Version: .*/Version: ${VERSION}/" build/stage/speelcz/style.css
           cd build/stage
           zip -r "../../speelcz-theme-${VERSION}.zip" speelcz -x '*/.DS_Store'
-          cd ../..
-          mkdir -p build/plugin
-          cp -R plugins/speelcz-github-updater build/plugin/speelcz-github-updater
-          cd build/plugin
-          zip -r "../../speelcz-github-updater-${VERSION}.zip" speelcz-github-updater -x '*/.DS_Store'
-          cd ../..
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "theme_package=speelcz-theme-${VERSION}.zip" >> "$GITHUB_OUTPUT"
       - name: Publish stage pre-release
@@ -65,7 +61,6 @@ jobs:
           generate_release_notes: false
           files: |
             ${{ steps.build.outputs.theme_package }}
-            speelcz-github-updater-${{ steps.build.outputs.version }}.zip
 
   stable-release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -85,13 +80,10 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           THEME_VERSION=$(awk '/^Version:/{print $2; exit}' theme/speelcz/style.css)
           test "$VERSION" = "$THEME_VERSION"
-          mkdir -p build/theme build/plugin
+          mkdir -p build/theme
           cp -R theme/speelcz build/theme/speelcz
-          cp -R plugins/speelcz-github-updater build/plugin/speelcz-github-updater
           cd build/theme
           zip -r "../../speelcz-theme-${VERSION}.zip" speelcz -x '*/.DS_Store'
-          cd ../plugin
-          zip -r "../../speelcz-github-updater-${VERSION}.zip" speelcz-github-updater -x '*/.DS_Store'
           cd ../..
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "theme_package=speelcz-theme-${VERSION}.zip" >> "$GITHUB_OUTPUT"
@@ -104,4 +96,3 @@ jobs:
           generate_release_notes: true
           files: |
             ${{ steps.build.outputs.theme_package }}
-            speelcz-github-updater-${{ steps.build.outputs.version }}.zip

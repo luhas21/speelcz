@@ -6,7 +6,7 @@ The project uses two complementary review layers.
 
 GitHub Actions runs on pushes and pull requests and checks:
 
-- PHP syntax for the theme and updater plugin;
+- PHP syntax for the theme;
 - Gutenberg and Tailwind build;
 - JavaScript build and syntax;
 - production dependency audit;

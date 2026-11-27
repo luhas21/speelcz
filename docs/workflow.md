@@ -27,13 +27,13 @@ Figma exporty a rozhodnutí k designu ukládat do samostatného projektového pr
 
 1. Změny se vyvíjejí v `feature/*` větvi a otestují v LocalWP.
 2. Po sloučení do `stage` GitHub Actions ověří PHP/JS, sestaví ZIP a vytvoří GitHub pre-release ve formátu `0.1.0-stage.BUILD`.
-3. Stage updater vyhledá nejnovější pre-release a nabídne aktualizaci přímo v administraci WordPressu. Pokud updater ještě není aktivní, ZIP lze nahrát ručně přes Vzhled → Šablony → Přidat novou → Nahrát šablonu.
+3. Updater zabudovaný přímo v aktivní šabloně vyhledá nejnovější pre-release a nabídne aktualizaci přes standardní aktualizace WordPressu.
 4. Na stage se otestuje obsah, formuláře, e-mailové odesílání, SEO, cookies, mobilní zobrazení a základní výkon.
 5. Klientská akceptace se eviduje u konkrétního pre-release.
 
 ## Produkční release
 
-- Produkce se aktualizuje standardní aktualizací WordPressu z připraveného GitHub release ZIPu. K tomu musí být aktivní companion plugin `SPEEL PRAHA GitHub Updater`.
+- Produkce se aktualizuje standardní aktualizací WordPressu z připraveného GitHub release ZIPu. Updater je součástí aktivní šablony, takže není potřeba instalovat další plugin.
 - Před aktualizací udělat databázovou a souborovou zálohu a ověřit kompatibilitu verze WordPress/PHP.
 - Aktualizovat nejprve na stage; produkci až po akceptaci.
 - Po aktualizaci ověřit homepage, hlavní šablony stránek, navigaci, formuláře, přihlášení do administrace a logy.
@@ -44,12 +44,12 @@ Figma exporty a rozhodnutí k designu ukládat do samostatného projektového pr
 - Primární verze šablony je v hlavičce `theme/speelcz/style.css`.
 - Stejná stabilní verze musí být v `package.json`; CI jejich shodu kontroluje.
 - Stabilní release používá Semantic Versioning, například `v0.1.0`.
-- Stage build používá verzí `0.1.0-stage.14` a nikdy se nepublikuje jako produkční release.
+- Stage build používá přechodovou verzí `0.1.1-stage.14` a nikdy se nepublikuje jako produkční release.
 - Uživatelské změny se zapisují do `theme/speelcz/CHANGELOG.md` pod `Unreleased`; před stabilním releasem se přesunou pod konkrétní verzi.
 
 ## GitHub updater
 
-Plugin `plugins/speelcz-github-updater/` čte veřejné GitHub releases a přidává aktualizace do administrace WordPressu. Na stage nastav v `wp-config.php`:
+Updater je součástí `theme/speelcz/functions.php` a čte veřejné GitHub releases. Na stage nastav v `wp-config.php`:
 
 ```php
 define('SPEELCZ_UPDATE_CHANNEL', 'stage');

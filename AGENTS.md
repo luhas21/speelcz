@@ -2,9 +2,9 @@
 
 ## Scope
 
-This repository contains the SPEEL PRAHA WordPress theme and its companion
-GitHub updater. The local `stage` branch is the development branch connected to
-LocalWP.
+This repository contains the SPEEL PRAHA WordPress theme with its GitHub updater
+embedded in the active theme. The local `stage` branch is the development branch
+connected to LocalWP.
 
 ## Rules for every agent
 
