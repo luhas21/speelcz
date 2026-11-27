@@ -15,10 +15,13 @@ registerBlockType(blockName, {
     heading: { type: 'string', source: 'html', selector: 'h1' },
     text: { type: 'string', source: 'html', selector: '.speelcz-hero__text' },
     backgroundColor: { type: 'string', default: '#0f172a' },
+    eyebrowColor: { type: 'string', default: '#fdba74' },
+    headingColor: { type: 'string', default: '#ffffff' },
+    textColor: { type: 'string', default: '#cbd5e1' },
   },
   edit: ({ attributes, setAttributes }) => {
     const blockProps = useBlockProps({
-      className: 'px-8 py-12 text-white md:px-12 md:py-20',
+      className: 'px-8 py-12 md:px-12 md:py-20',
       style: { backgroundColor: attributes.backgroundColor },
     });
 
@@ -32,12 +35,31 @@ registerBlockType(blockName, {
               onChange={(backgroundColor) => setAttributes({ backgroundColor })}
               clearable={false}
             />
+            <ColorPalette
+              label={__('Barva štítku', 'speelcz')}
+              value={attributes.eyebrowColor}
+              onChange={(eyebrowColor) => setAttributes({ eyebrowColor })}
+              clearable={false}
+            />
+            <ColorPalette
+              label={__('Barva nadpisu', 'speelcz')}
+              value={attributes.headingColor}
+              onChange={(headingColor) => setAttributes({ headingColor })}
+              clearable={false}
+            />
+            <ColorPalette
+              label={__('Barva podnadpisu', 'speelcz')}
+              value={attributes.textColor}
+              onChange={(textColor) => setAttributes({ textColor })}
+              clearable={false}
+            />
           </PanelBody>
         </InspectorControls>
         <section {...blockProps}>
         <RichText
           tagName="p"
-          className="speelcz-hero__eyebrow mb-4 text-sm font-semibold uppercase tracking-widest text-orange-300"
+          className="speelcz-hero__eyebrow mb-4 text-sm font-semibold uppercase tracking-widest"
+          style={{ color: attributes.eyebrowColor }}
           value={attributes.eyebrow}
           onChange={(eyebrow) => setAttributes({ eyebrow })}
           placeholder={__('Nadpis nad titulkem', 'speelcz')}
@@ -45,13 +67,15 @@ registerBlockType(blockName, {
         <RichText
           tagName="h1"
           className="mb-6 max-w-4xl text-4xl font-bold tracking-tight md:text-6xl"
+          style={{ color: attributes.headingColor }}
           value={attributes.heading}
           onChange={(heading) => setAttributes({ heading })}
           placeholder={__('Hlavní titulek', 'speelcz')}
         />
         <RichText
           tagName="p"
-          className="speelcz-hero__text max-w-2xl text-lg text-slate-300 md:text-xl"
+          className="speelcz-hero__text max-w-2xl text-lg md:text-xl"
+          style={{ color: attributes.textColor }}
           value={attributes.text}
           onChange={(text) => setAttributes({ text })}
           placeholder={__('Krátké vysvětlení nabídky nebo hlavního sdělení.', 'speelcz')}
@@ -62,7 +86,7 @@ registerBlockType(blockName, {
   },
   save: ({ attributes }) => {
     const blockProps = useBlockProps.save({
-      className: 'px-8 py-12 text-white md:px-12 md:py-20',
+      className: 'px-8 py-12 md:px-12 md:py-20',
       style: { backgroundColor: attributes.backgroundColor },
     });
 
@@ -70,17 +94,20 @@ registerBlockType(blockName, {
       <section {...blockProps}>
         <RichText.Content
           tagName="p"
-          className="speelcz-hero__eyebrow mb-4 text-sm font-semibold uppercase tracking-widest text-orange-300"
+          className="speelcz-hero__eyebrow mb-4 text-sm font-semibold uppercase tracking-widest"
+          style={{ color: attributes.eyebrowColor }}
           value={attributes.eyebrow}
         />
         <RichText.Content
           tagName="h1"
           className="mb-6 max-w-4xl text-4xl font-bold tracking-tight md:text-6xl"
+          style={{ color: attributes.headingColor }}
           value={attributes.heading}
         />
         <RichText.Content
           tagName="p"
-          className="speelcz-hero__text max-w-2xl text-lg text-slate-300 md:text-xl"
+          className="speelcz-hero__text max-w-2xl text-lg md:text-xl"
+          style={{ color: attributes.textColor }}
           value={attributes.text}
         />
       </section>
