@@ -48,7 +48,11 @@ jobs:
           cd build/stage
           zip -r "../../speelcz-theme-${VERSION}.zip" speelcz -x '*/.DS_Store'
           cd ../..
-          zip -r "speelcz-github-updater-${VERSION}.zip" plugins/speelcz-github-updater -x '*/.DS_Store'
+          mkdir -p build/plugin
+          cp -R plugins/speelcz-github-updater build/plugin/speelcz-github-updater
+          cd build/plugin
+          zip -r "../../speelcz-github-updater-${VERSION}.zip" speelcz-github-updater -x '*/.DS_Store'
+          cd ../..
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "theme_package=speelcz-theme-${VERSION}.zip" >> "$GITHUB_OUTPUT"
       - name: Publish stage pre-release
@@ -81,8 +85,14 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           THEME_VERSION=$(awk '/^Version:/{print $2; exit}' theme/speelcz/style.css)
           test "$VERSION" = "$THEME_VERSION"
-          zip -r "speelcz-theme-${VERSION}.zip" theme/speelcz -x '*/.DS_Store'
-          zip -r "speelcz-github-updater-${VERSION}.zip" plugins/speelcz-github-updater -x '*/.DS_Store'
+          mkdir -p build/theme build/plugin
+          cp -R theme/speelcz build/theme/speelcz
+          cp -R plugins/speelcz-github-updater build/plugin/speelcz-github-updater
+          cd build/theme
+          zip -r "../../speelcz-theme-${VERSION}.zip" speelcz -x '*/.DS_Store'
+          cd ../plugin
+          zip -r "../../speelcz-github-updater-${VERSION}.zip" speelcz-github-updater -x '*/.DS_Store'
+          cd ../..
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "theme_package=speelcz-theme-${VERSION}.zip" >> "$GITHUB_OUTPUT"
       - name: Publish stable release
