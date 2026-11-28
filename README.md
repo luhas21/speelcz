@@ -2,6 +2,8 @@
 
 Šablona pro nový web SPEEL PRAHA s.r.o. Vyžaduje WordPress 6.6+ a PHP 8.1+.
 
+Aktuální stav a další kroky jsou v [STATUS.md](STATUS.md).
+
 ## Postup
 
 1. Uprav a vyzkoušej v LocalWP (`npm run watch`).

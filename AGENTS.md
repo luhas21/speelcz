@@ -1,7 +1,7 @@
 # SPEEL PRAHA agent guide
 
 WordPress theme with its GitHub updater embedded. Workflow is described in
-`README.md`.
+`README.md`. Read `STATUS.md` first and update it after a larger change.
 
 - One branch: `main`, linked to LocalWP. Every push to it creates a stage build.
 - Do not commit, push or run the release workflow unless the user asks.
