@@ -2,9 +2,20 @@
 
 The project uses two complementary review layers.
 
+## Local pre-push gate
+
+Po `npm install` je nastavený verzovaný Git hook `.githooks/pre-push`.
+Před každým `git push` spustí `npm run quality`, který provede PHP/JS kontrolu,
+Gutenberg a Tailwind build a kontrolu náhodných duplicitních souborů. Pokud
+kontrola selže, push se zastaví.
+
+Hook lze vědomě obejít pouze pomocí `git push --no-verify`; to se používá jen
+pro diagnostiku a musí být uvedeno v předání změny.
+
 ## Automated gates
 
-GitHub Actions runs on pushes and pull requests and checks:
+GitHub Actions runs a lightweight release build on stage pushes. Pull requests
+and manual runs use the deeper quality workflow, which checks:
 
 - PHP syntax for the theme;
 - Gutenberg and Tailwind build;
