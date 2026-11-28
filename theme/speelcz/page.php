@@ -7,7 +7,9 @@ while (have_posts()) :
 	<main class="site-main">
 		<div class="site-main__inner">
 			<article <?php post_class(); ?> id="post-<?php the_ID(); ?>">
-				<h1><?php the_title(); ?></h1>
+				<?php if (! is_front_page()) : ?>
+					<h1><?php the_title(); ?></h1>
+				<?php endif; ?>
 				<?php the_content(); ?>
 			</article>
 		</div>
