@@ -14,16 +14,17 @@
     "watch:browser": "browser-sync start --config browsersync.config.js",
     "quality": "sh scripts/quality.sh",
     "lint": "npm run lint:php && npm run lint:js",
-    "lint:php": "php -l theme/speelcz/functions.php && find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l",
-    "lint:js": "node --check theme/speelcz/assets/src/js/main.js && wp-scripts build editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=/tmp/speelcz-build"
+    "lint:php": "find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l",
+    "lint:js": "wp-scripts lint-js theme/speelcz/assets/src"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.0.0",
     "browser-sync": "^3.0.4",
     "concurrently": "^9.0.0",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.3.3"
   }
 }

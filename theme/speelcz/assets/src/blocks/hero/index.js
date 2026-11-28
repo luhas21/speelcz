@@ -31,7 +31,7 @@ registerBlockType(blockName, {
     textColor: { type: 'string', default: '#cbd5e1' },
     textAlign: { type: 'string', default: 'left' },
   },
-  edit: ({ attributes, setAttributes }) => {
+  edit: function Edit({ attributes, setAttributes }) {
     const textAlignmentClass = textAlignmentClasses[attributes.textAlign] || textAlignmentClasses.left;
     const textAlignmentLayoutClass = textAlignmentLayoutClasses[attributes.textAlign] || textAlignmentLayoutClasses.left;
     const blockProps = useBlockProps({
