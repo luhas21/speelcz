@@ -62,6 +62,16 @@ jobs:
           generate_release_notes: false
           files: |
             ${{ steps.build.outputs.theme_package }}
+      - name: Remove old stage pre-releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Keep the 10 newest stage builds. Stable releases never match the filter.
+          gh release list --limit 200 --json tagName,isPrerelease \
+            --jq '[.[] | select(.isPrerelease and (.tagName | test("^stage-[0-9]+$")))] | sort_by(.tagName | ltrimstr("stage-") | tonumber) | reverse | .[10:][].tagName' |
+          while read -r tag; do
+            gh release delete "$tag" --yes --cleanup-tag
+          done
 
   stable-release:
     if: startsWith(github.ref, 'refs/tags/v')
