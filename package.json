@@ -6,10 +6,10 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "build": "npm run build:js && npm run build:css",
-    "build:js": "wp-scripts build editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist",
+    "build:js": "wp-scripts build editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist/js",
     "build:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --minify",
     "watch": "concurrently -k \"npm:watch:js\" \"npm:watch:css\" \"npm:watch:browser\"",
-    "watch:js": "WATCHPACK_POLLING=true wp-scripts start editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist",
+    "watch:js": "WATCHPACK_POLLING=true wp-scripts start editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist/js",
     "watch:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --watch",
     "watch:browser": "browser-sync start --config browsersync.config.js",
     "quality": "sh scripts/quality.sh",

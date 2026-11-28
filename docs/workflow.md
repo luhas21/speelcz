@@ -19,9 +19,8 @@ BrowserSync je nastavený na `https://speelcz.local` a otevře vlastní adresu,
 obvykle `http://localhost:3000`, přes kterou proxyuje LocalWP. Po uložení PHP,
 CSS nebo JavaScriptu proběhne automatický reload nebo CSS inject.
 
-`watch:js` při startu vyčistí `assets/dist/`. Pokud by po spuštění watcheru
-chyběly styly (`theme.css`), ulož libovolný CSS nebo PHP soubor, případně
-spusť `npm run watch` znovu.
+JavaScript se sestavuje do `assets/dist/js/` a CSS do `assets/dist/theme.css`.
+Webpack svou výstupní složku čistí, proto musí zůstat oddělené.
 
 ## Figma → implementace
 
