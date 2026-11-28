@@ -46,6 +46,7 @@ jobs:
           VERSION="${STAGE_BASE_VERSION}-stage.${GITHUB_RUN_NUMBER}"
           mkdir -p build/stage
           cp -R theme/speelcz build/stage/speelcz
+          grep -q '^Update URI:' build/stage/speelcz/style.css || sed -i '/^Requires PHP:/a Update URI: https://github.com/luhas21/speelcz' build/stage/speelcz/style.css
           sed -i "s/^Version: .*/Version: ${VERSION}/" build/stage/speelcz/style.css
           cd build/stage
           zip -r "../../speelcz-theme-${VERSION}.zip" speelcz -x '*/.DS_Store'
@@ -82,6 +83,7 @@ jobs:
           test "$VERSION" = "$THEME_VERSION"
           mkdir -p build/theme
           cp -R theme/speelcz build/theme/speelcz
+          grep -q '^Update URI:' build/theme/speelcz/style.css || sed -i '/^Requires PHP:/a Update URI: https://github.com/luhas21/speelcz' build/theme/speelcz/style.css
           cd build/theme
           zip -r "../../speelcz-theme-${VERSION}.zip" speelcz -x '*/.DS_Store'
           cd ../..
