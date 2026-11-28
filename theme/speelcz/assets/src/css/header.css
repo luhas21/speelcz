@@ -140,8 +140,11 @@
     transform: translateX(-50%);
   }
 
-  /* The panel is dark in both variants, so its item and submenu are too. */
-  .site-menu > .menu-item-has-children:is(:hover, :focus-within, .is-open) {
+  /*
+   * Every top-level item gets the dark panel, with or without a submenu. It is
+   * dark in both variants, so the item and its submenu are too.
+   */
+  .site-menu > li:is(:hover, :focus-within, .is-open) {
     --speel-header-text: var(--wp--preset--color--neutral-02);
     --speel-header-open: var(--wp--preset--color--primary-03);
     --speel-color-divider: rgb(255 255 255 / 20%);
@@ -149,7 +152,7 @@
     color: var(--speel-header-text);
   }
 
-  .site-menu > .menu-item-has-children:is(:hover, :focus-within, .is-open)::after {
+  .site-menu > li:is(:hover, :focus-within, .is-open)::after {
     content: "";
     position: absolute;
     inset: 0 -12px 0 -8px;
@@ -166,6 +169,10 @@
     color: var(--speel-header-text);
     background: var(--speel-header-panel);
   }
+
+  /* Before a separator the panel is narrower, so it does not cover the "//". */
+  .site-menu > li:has(+ .has-separator)::after { right: -4px; }
+  .site-menu > li:has(+ .has-separator) > .sub-menu { min-width: calc(100% + 12px); }
 
   /* The bent line under the main item. */
   .site-menu .sub-menu::before {

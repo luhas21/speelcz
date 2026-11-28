@@ -1,6 +1,6 @@
 # Stav projektu
 
-Poslední aktualizace: 28. 11. 2026. Tento soubor se upravuje po každém větším
+Poslední aktualizace: 29. 11. 2026. Tento soubor se upravuje po každém větším
 kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 ## Kde začít příště
@@ -55,6 +55,9 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 ## Otevřené
 
+- [ ] Na stage nejde uložit blokové widgety: firewall hostingu blokuje
+      `wp-json/batch/v1` (403). Požádat hosting o povolení; mezitím plugin
+      Klasické widgety. Ověřit, že se ukládají stránky.
 - [ ] První instalace na produkci (záloha, WordPress 6.6+, PHP 8.1+).
 - [ ] Ověřit, zda se složka projektu nesynchronizuje přes iCloud (vznikaly
       kopie souborů s „ 2“ v názvu).
