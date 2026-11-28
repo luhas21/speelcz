@@ -166,7 +166,7 @@ function speelcz_theme_github_update_transient($transient) {
  * @return array<string, string>|null
  */
 function speelcz_theme_github_release(string $channel): ?array {
-	$cache_key = 'speelcz_theme_github_release_' . $channel;
+	$cache_key = 'speelcz_theme_github_release_v2_' . $channel;
 	$cached = get_site_transient($cache_key);
 	if (is_array($cached)) {
 		return $cached;
@@ -192,6 +192,7 @@ function speelcz_theme_github_release(string $channel): ?array {
 		return null;
 	}
 
+	$best_release = null;
 	foreach ($releases as $release) {
 		if (! is_array($release) || ! empty($release['draft'])) {
 			continue;
@@ -207,17 +208,23 @@ function speelcz_theme_github_release(string $channel): ?array {
 				continue;
 			}
 
-			$result = [
+			$candidate = [
 				'version' => sanitize_text_field($matches[1]),
 				'package' => esc_url_raw((string) $asset['browser_download_url']),
 				'url' => esc_url_raw((string) $release['html_url']),
 			];
-			set_site_transient($cache_key, $result, 5 * MINUTE_IN_SECONDS);
-			return $result;
+
+			if (null === $best_release || speelcz_theme_is_newer_version($candidate['version'], $best_release['version'], $channel)) {
+				$best_release = $candidate;
+			}
 		}
 	}
 
-	return null;
+	if (null !== $best_release) {
+		set_site_transient($cache_key, $best_release, 5 * MINUTE_IN_SECONDS);
+	}
+
+	return $best_release;
 }
 
 function speelcz_theme_is_newer_version(string $new_version, string $current_version, string $channel): bool {
