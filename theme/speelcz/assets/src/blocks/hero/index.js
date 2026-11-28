@@ -9,6 +9,11 @@ const textAlignmentClasses = {
   center: 'text-center',
   right: 'text-right',
 };
+const textAlignmentLayoutClasses = {
+  left: 'mr-auto',
+  center: 'mx-auto',
+  right: 'ml-auto',
+};
 
 registerBlockType(blockName, {
   title: __('SPEEL Hero', 'speelcz'),
@@ -27,6 +32,7 @@ registerBlockType(blockName, {
   },
   edit: ({ attributes, setAttributes }) => {
     const textAlignmentClass = textAlignmentClasses[attributes.textAlign] || textAlignmentClasses.left;
+    const textAlignmentLayoutClass = textAlignmentLayoutClasses[attributes.textAlign] || textAlignmentLayoutClasses.left;
     const blockProps = useBlockProps({
       className: `${textAlignmentClass} px-8 py-12 md:px-12 md:py-20`,
       style: { backgroundColor: attributes.backgroundColor },
@@ -75,7 +81,7 @@ registerBlockType(blockName, {
         <section {...blockProps}>
         <RichText
           tagName="p"
-          className="speelcz-hero__eyebrow mb-4 text-sm font-semibold uppercase tracking-widest"
+          className={`speelcz-hero__eyebrow mb-4 w-fit text-sm font-semibold uppercase tracking-widest ${textAlignmentLayoutClass}`}
           style={{ color: attributes.eyebrowColor }}
           value={attributes.eyebrow}
           onChange={(eyebrow) => setAttributes({ eyebrow })}
@@ -83,7 +89,7 @@ registerBlockType(blockName, {
         />
         <RichText
           tagName="h1"
-          className="mb-6 max-w-4xl text-4xl font-bold tracking-tight md:text-6xl"
+          className={`mb-6 w-full max-w-4xl text-4xl font-bold tracking-tight md:text-6xl ${textAlignmentLayoutClass}`}
           style={{ color: attributes.headingColor }}
           value={attributes.heading}
           onChange={(heading) => setAttributes({ heading })}
@@ -91,7 +97,7 @@ registerBlockType(blockName, {
         />
         <RichText
           tagName="p"
-          className="speelcz-hero__text max-w-2xl text-lg md:text-xl"
+          className={`speelcz-hero__text w-full max-w-2xl text-lg md:text-xl ${textAlignmentLayoutClass}`}
           style={{ color: attributes.textColor }}
           value={attributes.text}
           onChange={(text) => setAttributes({ text })}
@@ -103,6 +109,7 @@ registerBlockType(blockName, {
   },
   save: ({ attributes }) => {
     const textAlignmentClass = textAlignmentClasses[attributes.textAlign] || textAlignmentClasses.left;
+    const textAlignmentLayoutClass = textAlignmentLayoutClasses[attributes.textAlign] || textAlignmentLayoutClasses.left;
     const blockProps = useBlockProps.save({
       className: `${textAlignmentClass} px-8 py-12 md:px-12 md:py-20`,
       style: { backgroundColor: attributes.backgroundColor },
@@ -112,19 +119,19 @@ registerBlockType(blockName, {
       <section {...blockProps}>
         <RichText.Content
           tagName="p"
-          className="speelcz-hero__eyebrow mb-4 text-sm font-semibold uppercase tracking-widest"
+          className={`speelcz-hero__eyebrow mb-4 w-fit text-sm font-semibold uppercase tracking-widest ${textAlignmentLayoutClass}`}
           style={{ color: attributes.eyebrowColor }}
           value={attributes.eyebrow}
         />
         <RichText.Content
           tagName="h1"
-          className="mb-6 max-w-4xl text-4xl font-bold tracking-tight md:text-6xl"
+          className={`mb-6 w-full max-w-4xl text-4xl font-bold tracking-tight md:text-6xl ${textAlignmentLayoutClass}`}
           style={{ color: attributes.headingColor }}
           value={attributes.heading}
         />
         <RichText.Content
           tagName="p"
-          className="speelcz-hero__text max-w-2xl text-lg md:text-xl"
+          className={`speelcz-hero__text w-full max-w-2xl text-lg md:text-xl ${textAlignmentLayoutClass}`}
           style={{ color: attributes.textColor }}
           value={attributes.text}
         />
