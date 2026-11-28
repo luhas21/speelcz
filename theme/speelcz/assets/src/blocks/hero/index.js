@@ -1,6 +1,6 @@
 import { registerBlockType } from '@wordpress/blocks';
-import { InspectorControls, RichText, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, ColorPalette, SelectControl } from '@wordpress/components';
+import { InspectorControls, PanelColorSettings, RichText, useBlockProps } from '@wordpress/block-editor';
+import { PanelBody, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 const blockName = 'speelcz/hero';
@@ -16,6 +16,7 @@ const textAlignmentLayoutClasses = {
 };
 
 registerBlockType(blockName, {
+  apiVersion: 3,
   title: __('SPEEL Hero', 'speelcz'),
   description: __('Úvodní blok pro hlavní sdělení stránky.', 'speelcz'),
   icon: 'cover-image',
@@ -41,31 +42,33 @@ registerBlockType(blockName, {
     return (
       <>
         <InspectorControls>
-          <PanelBody title={__('Vzhled hero bloku', 'speelcz')} initialOpen={true}>
-            <ColorPalette
-              label={__('Barva pozadí', 'speelcz')}
-              value={attributes.backgroundColor}
-              onChange={(backgroundColor) => setAttributes({ backgroundColor })}
-              clearable={false}
-            />
-            <ColorPalette
-              label={__('Barva štítku', 'speelcz')}
-              value={attributes.eyebrowColor}
-              onChange={(eyebrowColor) => setAttributes({ eyebrowColor })}
-              clearable={false}
-            />
-            <ColorPalette
-              label={__('Barva nadpisu', 'speelcz')}
-              value={attributes.headingColor}
-              onChange={(headingColor) => setAttributes({ headingColor })}
-              clearable={false}
-            />
-            <ColorPalette
-              label={__('Barva podnadpisu', 'speelcz')}
-              value={attributes.textColor}
-              onChange={(textColor) => setAttributes({ textColor })}
-              clearable={false}
-            />
+          <PanelColorSettings
+            title={__('Barvy hero bloku', 'speelcz')}
+            initialOpen={true}
+            colorSettings={[
+              {
+                label: __('Barva pozadí', 'speelcz'),
+                value: attributes.backgroundColor,
+                onChange: (backgroundColor) => setAttributes({ backgroundColor }),
+              },
+              {
+                label: __('Barva štítku', 'speelcz'),
+                value: attributes.eyebrowColor,
+                onChange: (eyebrowColor) => setAttributes({ eyebrowColor }),
+              },
+              {
+                label: __('Barva nadpisu', 'speelcz'),
+                value: attributes.headingColor,
+                onChange: (headingColor) => setAttributes({ headingColor }),
+              },
+              {
+                label: __('Barva podnadpisu', 'speelcz'),
+                value: attributes.textColor,
+                onChange: (textColor) => setAttributes({ textColor }),
+              },
+            ]}
+          />
+          <PanelBody title={__('Rozložení', 'speelcz')}>
             <SelectControl
               label={__('Zarovnání textů', 'speelcz')}
               value={attributes.textAlign}
@@ -81,7 +84,7 @@ registerBlockType(blockName, {
         <section {...blockProps}>
         <RichText
           tagName="p"
-          className={`speelcz-hero__eyebrow mb-4 w-fit text-sm font-semibold uppercase tracking-widest ${textAlignmentLayoutClass}`}
+          className={`speelcz-hero__eyebrow mt-0 mb-4 w-fit text-sm font-semibold uppercase tracking-widest ${textAlignmentLayoutClass}`}
           style={{ color: attributes.eyebrowColor }}
           value={attributes.eyebrow}
           onChange={(eyebrow) => setAttributes({ eyebrow })}
@@ -89,7 +92,7 @@ registerBlockType(blockName, {
         />
         <RichText
           tagName="h1"
-          className={`mb-6 w-full max-w-4xl text-4xl font-bold tracking-tight md:text-6xl ${textAlignmentLayoutClass}`}
+          className={`mt-0 mb-6 w-full max-w-4xl text-4xl font-bold tracking-tight md:text-6xl ${textAlignmentLayoutClass}`}
           style={{ color: attributes.headingColor }}
           value={attributes.heading}
           onChange={(heading) => setAttributes({ heading })}
@@ -97,7 +100,7 @@ registerBlockType(blockName, {
         />
         <RichText
           tagName="p"
-          className={`speelcz-hero__text w-full max-w-2xl text-lg md:text-xl ${textAlignmentLayoutClass}`}
+          className={`speelcz-hero__text my-0 w-full max-w-2xl text-lg md:text-xl ${textAlignmentLayoutClass}`}
           style={{ color: attributes.textColor }}
           value={attributes.text}
           onChange={(text) => setAttributes({ text })}
@@ -119,19 +122,19 @@ registerBlockType(blockName, {
       <section {...blockProps}>
         <RichText.Content
           tagName="p"
-          className={`speelcz-hero__eyebrow mb-4 w-fit text-sm font-semibold uppercase tracking-widest ${textAlignmentLayoutClass}`}
+          className={`speelcz-hero__eyebrow mt-0 mb-4 w-fit text-sm font-semibold uppercase tracking-widest ${textAlignmentLayoutClass}`}
           style={{ color: attributes.eyebrowColor }}
           value={attributes.eyebrow}
         />
         <RichText.Content
           tagName="h1"
-          className={`mb-6 w-full max-w-4xl text-4xl font-bold tracking-tight md:text-6xl ${textAlignmentLayoutClass}`}
+          className={`mt-0 mb-6 w-full max-w-4xl text-4xl font-bold tracking-tight md:text-6xl ${textAlignmentLayoutClass}`}
           style={{ color: attributes.headingColor }}
           value={attributes.heading}
         />
         <RichText.Content
           tagName="p"
-          className={`speelcz-hero__text w-full max-w-2xl text-lg md:text-xl ${textAlignmentLayoutClass}`}
+          className={`speelcz-hero__text my-0 w-full max-w-2xl text-lg md:text-xl ${textAlignmentLayoutClass}`}
           style={{ color: attributes.textColor }}
           value={attributes.text}
         />

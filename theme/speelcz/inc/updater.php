@@ -53,7 +53,7 @@ function speelcz_theme_available_update(string $current_version): ?array {
 		'version' => $release['version'],
 		'url' => $release['url'],
 		'package' => $release['package'],
-		'requires' => '6.4',
+		'requires' => '6.6',
 		'requires_php' => '8.1',
 	];
 }
