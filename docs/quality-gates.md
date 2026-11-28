@@ -18,7 +18,8 @@ Hook lze vědomě obejít pomocí `git push --no-verify`; to se používá jen
 pro diagnostiku a musí být uvedeno v předání změny.
 
 Dependabot sleduje npm závislosti a GitHub Actions. Jeho konfigurace platí až
-po sloučení do výchozí větve `main`. TypeScript je záměrně držen na 5.3,
+po sloučení do výchozí větve `main`. Velké (major) verze npm balíčků nenavrhuje;
+takový přechod se dělá jako samostatný úkol. TypeScript je záměrně držen na 5.3,
 s novější verzí ESLint z `@wordpress/scripts` 30 nefunguje.
 
 Zatím se nepoužívá PHPStan, WordPress Coding Standards ani integrační testy.
