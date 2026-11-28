@@ -15,3 +15,30 @@
     @apply antialiased;
   }
 }
+
+@layer components {
+  .wp-block-speelcz-hero .speelcz-hero__eyebrow {
+    width: fit-content;
+  }
+
+  .wp-block-speelcz-hero.text-left .speelcz-hero__eyebrow,
+  .wp-block-speelcz-hero.text-left h1,
+  .wp-block-speelcz-hero.text-left .speelcz-hero__text {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .wp-block-speelcz-hero.text-center .speelcz-hero__eyebrow,
+  .wp-block-speelcz-hero.text-center h1,
+  .wp-block-speelcz-hero.text-center .speelcz-hero__text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .wp-block-speelcz-hero.text-right .speelcz-hero__eyebrow,
+  .wp-block-speelcz-hero.text-right h1,
+  .wp-block-speelcz-hero.text-right .speelcz-hero__text {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}

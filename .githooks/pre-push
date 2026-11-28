@@ -1,0 +1,6 @@
+#!/bin/sh
+
+set -eu
+
+echo 'Running local quality checks before push...'
+npm run quality

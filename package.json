@@ -1,27 +1,30 @@
 {
   "name": "speelcz-wordpress-theme",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Development tooling for the SPEEL PRAHA WordPress theme",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "build": "npm run build:js && npm run build:css",
-    "build:js": "wp-scripts build --webpack-src-dir=theme/speelcz/assets/src --output-path=theme/speelcz/assets/dist",
+    "build:js": "wp-scripts build editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist",
     "build:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --minify",
     "watch": "concurrently -k \"npm:watch:js\" \"npm:watch:css\" \"npm:watch:browser\"",
-    "watch:js": "WATCHPACK_POLLING=true wp-scripts start --webpack-src-dir=theme/speelcz/assets/src --output-path=theme/speelcz/assets/dist",
+    "watch:js": "WATCHPACK_POLLING=true wp-scripts start editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist",
     "watch:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --watch",
     "watch:browser": "browser-sync start --config browsersync.config.js",
+    "quality": "sh scripts/quality.sh",
     "lint": "npm run lint:php && npm run lint:js",
-    "lint:php": "php -l theme/speelcz/functions.php && find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l",
-    "lint:js": "node --check theme/speelcz/assets/src/js/main.js && wp-scripts build --webpack-src-dir=theme/speelcz/assets/src --output-path=/tmp/speelcz-build"
+    "lint:php": "find theme/speelcz -name '*.php' -print0 | xargs -0 -n1 php -l",
+    "lint:js": "wp-scripts lint-js theme/speelcz/assets/src"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.0.0",
     "browser-sync": "^3.0.4",
     "concurrently": "^9.0.0",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.3.3"
   }
 }

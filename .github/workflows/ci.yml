@@ -2,23 +2,26 @@ name: SPEEL PRAHA theme
 
 on:
   push:
+    branches: [main, stage]
+    tags: ['v*']
   pull_request:
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
-      - name: Validate PHP files
-        run: find theme/speelcz plugins -name '*.php' -print0 | xargs -0 -n1 php -l
-      - name: Validate JavaScript
-        run: node --check theme/speelcz/assets/src/js/main.js
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint, build and check for duplicate files
+        run: npm run quality
       - name: Check versions are aligned
         run: |
           THEME_VERSION=$(awk '/^Version:/{print $2; exit}' theme/speelcz/style.css)
@@ -29,11 +32,13 @@ jobs:
     if: github.ref == 'refs/heads/stage'
     needs: validate
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run build
@@ -41,18 +46,18 @@ jobs:
         id: build
         run: |
           BASE_VERSION=$(awk '/^Version:/{print $2; exit}' theme/speelcz/style.css)
-          VERSION="${BASE_VERSION}-stage.${GITHUB_RUN_NUMBER}"
+          IFS=. read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
+          STAGE_BASE_VERSION="${MAJOR}.${MINOR}.$((PATCH + 1))"
+          VERSION="${STAGE_BASE_VERSION}-stage.${GITHUB_RUN_NUMBER}"
           mkdir -p build/stage
           cp -R theme/speelcz build/stage/speelcz
           sed -i "s/^Version: .*/Version: ${VERSION}/" build/stage/speelcz/style.css
           cd build/stage
           zip -r "../../speelcz-theme-${VERSION}.zip" speelcz -x '*/.DS_Store'
-          cd ../..
-          zip -r "speelcz-github-updater-${VERSION}.zip" plugins/speelcz-github-updater -x '*/.DS_Store'
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "theme_package=speelcz-theme-${VERSION}.zip" >> "$GITHUB_OUTPUT"
       - name: Publish stage pre-release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: stage-${{ github.run_number }}
           name: Stage ${{ steps.build.outputs.version }}
@@ -61,17 +66,32 @@ jobs:
           generate_release_notes: false
           files: |
             ${{ steps.build.outputs.theme_package }}
-            speelcz-github-updater-${{ steps.build.outputs.version }}.zip
+      - name: Remove old stage pre-releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Keep the 10 newest stage builds. Stable releases never match the filter.
+          gh release list --limit 200 --json tagName,isPrerelease \
+            --jq '[.[] | select(.isPrerelease and (.tagName | test("^stage-[0-9]+$")))] | sort_by(.tagName | ltrimstr("stage-") | tonumber) | reverse | .[10:][].tagName' |
+          while read -r tag; do
+            gh release delete "$tag" --yes --cleanup-tag
+          done
 
   stable-release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: validate
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
         with:
-          node-version: 20
+          fetch-depth: 0
+      - name: Require the tag to be on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run build
@@ -81,12 +101,15 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           THEME_VERSION=$(awk '/^Version:/{print $2; exit}' theme/speelcz/style.css)
           test "$VERSION" = "$THEME_VERSION"
-          zip -r "speelcz-theme-${VERSION}.zip" theme/speelcz -x '*/.DS_Store'
-          zip -r "speelcz-github-updater-${VERSION}.zip" plugins/speelcz-github-updater -x '*/.DS_Store'
+          mkdir -p build/theme
+          cp -R theme/speelcz build/theme/speelcz
+          cd build/theme
+          zip -r "../../speelcz-theme-${VERSION}.zip" speelcz -x '*/.DS_Store'
+          cd ../..
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "theme_package=speelcz-theme-${VERSION}.zip" >> "$GITHUB_OUTPUT"
       - name: Publish stable release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: SPEEL PRAHA theme ${{ github.ref_name }}
@@ -94,4 +117,3 @@ jobs:
           generate_release_notes: true
           files: |
             ${{ steps.build.outputs.theme_package }}
-            speelcz-github-updater-${{ steps.build.outputs.version }}.zip
