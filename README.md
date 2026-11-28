@@ -1,41 +1,44 @@
 # SPEEL PRAHA — WordPress šablona
 
-Vývojový repozitář pro nový web společnosti SPEEL PRAHA s.r.o.
+Šablona pro nový web SPEEL PRAHA s.r.o. Vyžaduje WordPress 6.6+ a PHP 8.1+.
 
-## Cíle projektu
+## Postup
 
-- návrh a vizuální podklady: Figma;
-- vývoj a lokální kontrola: LocalWP;
-- prezentace a akceptace: `stage.speel.cz`;
-- produkce: hlavní doména společnosti;
-- aktualizace produkce: standardní aktualizace WordPress šablony z GitHub release.
+1. Uprav a vyzkoušej v LocalWP (`npm run watch`).
+2. `git commit` a `git push` do `main`. Vznikne stage build.
+3. Na `stage.speel.cz` dej _Nástěnka → Aktualizace → Zkontrolovat znovu_ a aktualizuj.
+4. Produkce: GitHub → _Actions → SPEEL PRAHA theme → Run workflow_, vyber `patch`, `minor` nebo `major`. Potom aktualizuj produkční web stejně jako stage.
+
+Verzi není potřeba nikde měnit. Počítá se z posledního tagu `vX.Y.Z` a zapisuje se jen do ZIPu. Hodnota `999.0.0-dev` ve `style.css` je záměrná: lokální web se díky ní nepokusí přepsat repozitář aktualizací.
+
+## Lokální vývoj
+
+1. V LocalWP vytvoř web a do `wp-content/themes/` symlinkuj `theme/speelcz/`.
+2. Aktivuj šablonu.
+3. V kořeni repozitáře spusť `npm install` (verze Node je v `.nvmrc`).
+4. `npm run watch` překládá JavaScript a CSS a spustí BrowserSync proti `https://speelcz.local`.
+
+`git push` nejdřív spustí `npm run quality` (PHP syntaxe, ESLint, build).
+
+## Aktualizace na serverech
+
+Updater je v `theme/speelcz/inc/updater.php` a čte GitHub releases. Na stage musí být ve `wp-config.php`:
+
+```php
+define('SPEELCZ_UPDATE_CHANNEL', 'stage');
+```
+
+Produkce tuto konstantu nepotřebuje. První instalace na nový web se dělá ručním nahráním ZIPu z posledního release. Před aktualizací produkce udělej zálohu.
 
 ## Struktura
 
 ```text
-theme/speelcz/       vlastní WordPress šablona včetně GitHub updateru (inc/updater.php)
-scripts/             lokální kontrola kvality
-.githooks/           pre-push hook
-docs/                provozní a release dokumentace
-.github/workflows/   automatická kontrola a build release balíčku
+theme/speelcz/     šablona
+scripts/           kontrola, výpočet verze, balíček
+.github/workflows/ release workflow
 ```
 
-## Lokální vývoj
+## Zatím otevřené
 
-1. Vytvoř web v LocalWP a jako veřejný adresář použij WordPress instalaci.
-2. Do `wp-content/themes/` vlož nebo symlinkuj `theme/speelcz/`.
-3. Aktivuj šablonu v administraci WordPressu.
-4. V kořeni repozitáře spusť `npm install` (verze Node je v `.nvmrc`). Šablona vyžaduje WordPress 6.6+ a PHP 8.1+.
-5. Pro průběžný vývoj spusť `npm run watch`; JavaScript bloků a Tailwind CSS se budou automaticky překládat do `theme/speelcz/assets/dist/` a BrowserSync otevře HTTPS proxy s automatickým obnovením.
-6. Pro jednorázový build použij `npm run build`. Před každým pushem se automaticky spustí `npm run quality`.
-7. Vyvíjí se přímo ve větvi `stage`; stabilní produkční vydání se vytváří tagem `vMAJOR.MINOR.PATCH` na `main`.
-
-Podrobný postup pro stage, release a migraci je v [docs/workflow.md](docs/workflow.md). Historie změn šablony je v [theme/speelcz/CHANGELOG.md](theme/speelcz/CHANGELOG.md).
-
-Pravidla agentického vývoje a automatických kontrol jsou v [AGENTS.md](AGENTS.md)
-a [docs/quality-gates.md](docs/quality-gates.md).
-
-## Stav projektu
-
-Repozitář obsahuje technický starter šablony, Gutenberg build a první ukázkový `SPEEL Hero` blok.
-Obsah, Figma exporty, branding, navigace, formuláře a integrační údaje se doplní během návrhu a implementace.
+- Figma exporty patří mimo repozitář; do něj jen finální assety.
+- Přesun stage → hlavní doména se doplní po zjištění hostingu a přístupů.

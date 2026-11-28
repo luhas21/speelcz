@@ -1,46 +1,16 @@
-# SPEEL PRAHA agent workflow
+# SPEEL PRAHA agent guide
 
-## Scope
+WordPress theme with its GitHub updater embedded. Workflow is described in
+`README.md`.
 
-This repository contains the SPEEL PRAHA WordPress theme with its GitHub updater
-embedded in the active theme. The local `stage` branch is the development branch
-connected to LocalWP.
-
-## Rules for every agent
-
-- Work only in the assigned task scope.
-- Preserve unrelated user changes.
-- Do not run `git reset --hard`, `git checkout --`, or destructive cleanup.
-- Do not commit, push, tag, publish a release, or change branches unless the
-  user explicitly asks for that operation.
-- Prefer small, reviewable changes and reuse existing patterns.
-- Keep WordPress output escaped and validate all user-controlled input.
-- Use WordPress APIs instead of direct database or filesystem access where
-  possible.
-- Keep Gutenberg editor and front-end output equivalent.
-- Use Tailwind classes that are discoverable by the `@source` globs in `tailwind.css`.
-
-## Required verification
-
-Before handing work back, run:
-
-```bash
-npm run quality
-```
-
-For security-sensitive changes,
-report the affected capability checks, nonces, sanitization and escaping.
-
-## Agent review format
-
-Each reviewer reports:
-
-1. findings grouped by severity (`blocker`, `high`, `medium`, `low`);
-2. exact file and line locations;
-3. whether the finding is confirmed or needs manual verification;
-4. tests actually run;
-5. remaining risks.
-
-The coordinator resolves conflicting findings and presents the final local
-change for LocalWP review. The user remains the gate for stage push and
-production release.
+- One branch: `main`, linked to LocalWP. Every push to it creates a stage build.
+- Do not commit, push or run the release workflow unless the user asks.
+- Never edit the theme version; it comes from the git tag.
+- Preserve unrelated user changes; no destructive git commands.
+- Run `npm run quality` before handing work back.
+- Escape output, validate input, prefer WordPress APIs.
+- Keep Gutenberg editor and front-end output equivalent. Changing a block's
+  `save()` markup invalidates saved blocks.
+- Tailwind classes must be found by the `@source` globs in `tailwind.css`.
+- JavaScript builds to `assets/dist/js/`, CSS to `assets/dist/theme.css`; keep
+  them apart, the JS build empties its output directory.
