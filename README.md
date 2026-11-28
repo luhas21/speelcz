@@ -37,4 +37,3 @@ a [docs/quality-gates.md](docs/quality-gates.md).
 
 Repozitář obsahuje technický starter šablony, Gutenberg build a první ukázkový `SPEEL Hero` blok.
 Obsah, Figma exporty, branding, navigace, formuláře a integrační údaje se doplní během návrhu a implementace.
-Designové reference jsou uložené v [docs/design](docs/design/).
