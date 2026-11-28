@@ -4,6 +4,8 @@ Historie změn WordPress šablony SPEEL PRAHA. Formát vychází z principů Sem
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Added
 
 - Aktualizace šablony z GitHub releases přímo ze šablony (kanály stage a stable).
