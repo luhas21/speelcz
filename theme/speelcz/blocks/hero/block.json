@@ -11,10 +11,10 @@
     "eyebrow": { "type": "string", "default": "" },
     "heading": { "type": "string", "default": "" },
     "text": { "type": "string", "default": "" },
-    "backgroundColor": { "type": "string", "default": "#0f172a" },
-    "eyebrowColor": { "type": "string", "default": "#fdba74" },
+    "backgroundColor": { "type": "string", "default": "#003366" },
+    "eyebrowColor": { "type": "string", "default": "#ffcc00" },
     "headingColor": { "type": "string", "default": "#ffffff" },
-    "textColor": { "type": "string", "default": "#cbd5e1" },
+    "textColor": { "type": "string", "default": "#e6ebf0" },
     "textAlign": { "type": "string", "enum": ["left", "center", "right"], "default": "left" }
   },
   "editorScript": "speelcz-editor",

@@ -5,15 +5,40 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 ## Kde začít příště
 
-1. Dodat podklady z Figmy (barvy, písma, rozvržení hlavičky, patičky a úvodní stránky).
-2. Z nich vytvořit `theme.json` a sjednotit barvy, které jsou teď zvlášť ve
-   `style.css` a `assets/src/css/tailwind.css`.
-3. Navrhnout hlavičku, navigaci (včetně mobilní) a patičku.
-4. Přidat další bloky pro úvodní stránku, dynamické stejně jako Hero.
+1. Vyzkoušet v editoru přepínač _Vzhled stránky → Barevná varianta_ a písma.
+2. Zkontrolovat hlavičku na lokálním webu: menu s podpoložkami, TranslatePress
+   s angličtinou, animaci „+“ porovnat s prototypem ve Figmě.
+3. Naplnit patičku ve _Vzhled → Widgety_ (čtyři sloupce) a zkontrolovat ji.
+   Od designérky chybí obsah sloupce _Products & Services_.
+4. Sada obecných bloků, potom stránky About Us a Kontakty.
+
+## Zadání
+
+- Teď jen hlavička, patička a dodané stránky (About Us, Kontakty). Další
+  stránky přijdou postupně; úvodní stránka zatím navržená není.
+- Obsah se skládá z bloků Gutenbergu: co nejobecnější bloky s co nejvíce
+  nastaveními.
+- Rozvržení je mřížka o 3 sloupcích (mezera 40 px), na mobilu se sloupce skládají
+  pod sebe. Chování mřížky podle sekce „Build the perfect tools“ na raycast.com.
+- Web je primárně česky, mutace v angličtině přes TranslatePress. Všechny texty
+  v kódu musí být přeložitelné.
+- U Kontaktů se ještě doplní sekce, fotografie lidí a výběr z dvou rozložení.
 
 ## Hotovo
 
-- Šablona se základními stránkami (index, stránka, 404) a dvěma menu.
+- Barvy a písma z Figmy v `theme.json` (Bai Jamjuree a Inter uložené v
+  `assets/fonts/`), obsah 1200 px.
+- Světlá a modrá varianta stránky (`inc/page-variant.php`); barvy variant jsou v
+  `tailwind.css`. Patička je vždy tmavě modrá.
+- Hlavička: logo pro obě varianty (výchozí v `assets/images/`, vlastní
+  v _Přizpůsobit → Identita webu_), menu s podmenu a „+“, oddělovač `//` jako
+  zaškrtávátko u položky menu, mobilní menu pod 1024 px, přepínač jazyka přes
+  TranslatePress (`inc/header.php`, `assets/src/css/header.css`).
+- Patička: čtyři oblasti widgetů, slogan a copyright v _Přizpůsobit → Patička_,
+  bílé logo společné s modrou hlavičkou (`inc/footer.php`,
+  `assets/src/css/footer.css`). Kontakty se zadávají jen do widgetů, ne do kódu.
+- Přepínač varianty má vlastní skript `page-variant.js` (jen v editoru stránek).
+- Šablona se základními stránkami (index, stránka, 404) a hlavním menu.
 - Blok SPEEL Hero, dynamický (`blocks/hero/`), s barvami a zarovnáním.
 - Tailwind CSS 4 bez preflight, oddělený build JavaScriptu a CSS, BrowserSync.
 - Updater přímo v šabloně: kanály `stage` a `stable`.

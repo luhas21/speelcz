@@ -8,6 +8,9 @@
 declare(strict_types=1);
 
 require_once get_template_directory() . '/inc/updater.php';
+require_once get_template_directory() . '/inc/page-variant.php';
+require_once get_template_directory() . '/inc/header.php';
+require_once get_template_directory() . '/inc/footer.php';
 
 function speelcz_setup(): void {
 	add_theme_support('title-tag');
@@ -17,7 +20,6 @@ function speelcz_setup(): void {
 
 	register_nav_menus([
 		'primary' => __('Hlavní navigace', 'speelcz'),
-		'footer' => __('Patička', 'speelcz'),
 	]);
 }
 add_action('after_setup_theme', 'speelcz_setup');
@@ -35,7 +37,7 @@ function speelcz_register_assets(): void {
 	}
 
 	// Scripts have their own folder because the JS build empties its output directory.
-	foreach (['main', 'editor'] as $entry) {
+	foreach (['main', 'editor', 'page-variant'] as $entry) {
 		$asset_file = $directory . '/js/' . $entry . '.asset.php';
 		if (! file_exists($asset_file) || ! file_exists($directory . '/js/' . $entry . '.js')) {
 			continue;
@@ -53,12 +55,32 @@ function speelcz_enqueue_assets(): void {
 }
 add_action('wp_enqueue_scripts', 'speelcz_enqueue_assets');
 
+/**
+ * The variant colours are needed inside the editor canvas too.
+ */
+function speelcz_enqueue_editor_assets(): void {
+	if (is_admin()) {
+		wp_enqueue_style('speelcz-tailwind');
+	}
+}
+add_action('enqueue_block_assets', 'speelcz_enqueue_editor_assets');
+
+/**
+ * Depends on wp-editor, which must not load on the widgets screen.
+ */
+function speelcz_enqueue_variant_panel(): void {
+	if (get_current_screen()?->base === 'post') {
+		wp_enqueue_script('speelcz-page-variant');
+	}
+}
+add_action('enqueue_block_editor_assets', 'speelcz_enqueue_variant_panel');
+
 function speelcz_register_blocks(): void {
 	register_block_type(get_template_directory() . '/blocks/hero');
 }
 add_action('init', 'speelcz_register_blocks');
 
 function speelcz_content_width(): void {
-	$GLOBALS['content_width'] = 1180;
+	$GLOBALS['content_width'] = 1200;
 }
 add_action('after_setup_theme', 'speelcz_content_width', 0);

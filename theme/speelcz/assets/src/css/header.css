@@ -1,0 +1,293 @@
+/*
+ * Site header. Markup: header.php and inc/header.php.
+ */
+.site-header {
+  --speel-header-text: var(--wp--preset--color--primary-01);
+  --speel-header-active: var(--wp--preset--color--primary-02);
+  --speel-header-muted: var(--wp--preset--color--neutral-04);
+  --speel-header-selected: transparent;
+  --speel-header-panel: #001f3d;
+  --speel-header-open: var(--wp--preset--color--primary-02);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 4px clamp(1rem, 5.5vw, 80px);
+  color: var(--speel-header-text);
+  background: color-mix(in srgb, var(--speel-color-background) 85%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--wp--preset--color--tint-06);
+  box-shadow: 0 3px 20px rgb(36 91 255 / 10%);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.speel-variant-blue .site-header {
+  --speel-header-text: var(--wp--preset--color--neutral-02);
+  --speel-header-active: var(--wp--preset--color--neutral-02);
+  --speel-header-selected: radial-gradient(ellipse at center, #036, #03c);
+  --speel-header-open: var(--wp--preset--color--primary-03);
+}
+
+.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
+
+.site-header a { color: inherit; text-decoration: none; }
+.site-header ul { margin: 0; padding: 0; list-style: none; }
+
+.site-header button {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-brand { display: block; flex: none; }
+.site-brand__logo { display: block; width: 96px; height: auto; max-height: 48px; object-fit: contain; }
+
+.site-header__panel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header__nav { display: flex; flex: 1; justify-content: center; }
+
+.site-menu {
+  /* Also used to centre the separator. */
+  --speel-menu-gap: clamp(0.25rem, 4vw - 2.5rem, 2rem);
+  --speel-menu-pad: 0.5rem;
+  --speel-menu-slot: 28px;
+  --speel-separator-space: 1.75rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--speel-menu-gap);
+}
+
+.site-menu li { position: relative; display: flex; align-items: center; }
+.site-menu a { padding: 0.75rem 0 0.75rem var(--speel-menu-pad); }
+
+.site-menu .has-separator::before {
+  content: "//" / "";
+  margin-right: 0.5rem;
+  color: var(--wp--preset--color--neutral-04);
+}
+
+/* The "+" has its own slot so the label does not move when it appears. */
+.site-menu li:not(.menu-item-has-children) > a::after,
+.site-menu__toggle::after {
+  content: "+" / "";
+  display: inline-block;
+  width: 20px;
+  margin-left: 8px;
+  font-size: 1.125rem;
+  line-height: 1;
+  text-align: center;
+  vertical-align: top;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+/*
+ * Hover effect: the colour and the "+" belong only to the item under the
+ * pointer (or keyboard focus), not to the parent of an open submenu.
+ */
+.site-menu li:has(> :is(a, button):is(:hover, :focus-visible)) > :is(a, button) {
+  color: var(--speel-header-open);
+}
+
+.site-menu li:has(> :is(a, button):is(:hover, :focus-visible)) > a::after,
+.site-menu li:has(> :is(a, button):is(:hover, :focus-visible)) > .site-menu__toggle::after {
+  opacity: 1;
+}
+
+.site-menu .sub-menu {
+  position: absolute;
+  top: 100%;
+  display: none;
+}
+
+.site-menu li:is(:hover, :focus-within, .is-open) > .sub-menu { display: block; }
+.site-menu .sub-menu a { display: block; width: 100%; }
+
+/*
+ * Desktop: an open item and its submenu form one panel, reaching a bit beyond
+ * the item without moving its neighbours.
+ */
+@media (min-width: 1024px) {
+  /* The separator stays outside the item, so the panel does not cover it. */
+  .site-menu .has-separator { margin-left: var(--speel-separator-space); }
+
+  /*
+   * Centred between the two labels: the space between them is the "+" slot of
+   * the previous item, the gap, the extra margin and the link padding.
+   */
+  .site-menu .has-separator::before {
+    position: absolute;
+    left: calc(var(--speel-menu-pad) - (var(--speel-menu-slot) + var(--speel-menu-gap) + var(--speel-separator-space) + var(--speel-menu-pad)) / 2);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  /* The panel is dark in both variants, so its item and submenu are too. */
+  .site-menu > .menu-item-has-children:is(:hover, :focus-within, .is-open) {
+    --speel-header-text: var(--wp--preset--color--neutral-02);
+    --speel-header-open: var(--wp--preset--color--primary-03);
+    --speel-color-divider: rgb(255 255 255 / 20%);
+
+    color: var(--speel-header-text);
+  }
+
+  .site-menu > .menu-item-has-children:is(:hover, :focus-within, .is-open)::after {
+    content: "";
+    position: absolute;
+    inset: 0 -12px 0 -8px;
+    z-index: -1;
+    background: var(--speel-header-panel);
+  }
+
+  .site-menu .sub-menu {
+    left: -8px;
+    width: max-content;
+    min-width: calc(100% + 20px);
+    max-width: 20rem;
+    padding-top: 22px;
+    color: var(--speel-header-text);
+    background: var(--speel-header-panel);
+  }
+
+  /* The bent line under the main item. */
+  .site-menu .sub-menu::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 16px;
+    left: 16px;
+    height: 8px;
+    border-top: 1px solid var(--speel-color-divider);
+    border-right: 1px solid var(--speel-color-divider);
+  }
+
+  .site-menu .sub-menu a { padding: 21px 12px 21px 16px; }
+}
+
+.site-header .site-languages {
+  display: flex;
+  flex: none;
+  border: 1px solid var(--speel-color-divider);
+}
+
+.site-languages a {
+  display: block;
+  min-width: 56px;
+  padding: 3px 7px;
+  color: var(--speel-header-muted);
+  border: 1px solid transparent;
+  font-family: var(--wp--preset--font-family--body);
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.site-languages a[aria-current] {
+  color: var(--speel-header-active);
+  background: var(--speel-header-selected);
+  border-color: var(--wp--preset--color--sapphire-light);
+}
+
+.site-header .site-header__toggle { display: none; }
+
+/* Narrow desktops: less padding keeps the menu on one line. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .site-header { padding-inline: 1rem; }
+  .site-menu {
+    --speel-menu-pad: 0.25rem;
+    --speel-menu-slot: 16px;
+  }
+
+  .site-menu li:not(.menu-item-has-children) > a::after,
+  .site-menu__toggle::after { width: 14px; margin-left: 2px; }
+}
+
+@media (max-width: 1023.98px) {
+  .site-header .site-header__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+  }
+
+  .site-header__toggle-icon,
+  .site-header__toggle-icon::before,
+  .site-header__toggle-icon::after {
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .site-header__toggle-icon { position: relative; }
+  .site-header__toggle-icon::before,
+  .site-header__toggle-icon::after { content: ""; position: absolute; left: 0; }
+  .site-header__toggle-icon::before { top: -6px; }
+  .site-header__toggle-icon::after { top: 6px; }
+
+  .site-header__panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    padding: 0.5rem clamp(1rem, 5.5vw, 80px) 1.5rem;
+    background: var(--speel-color-background);
+    border-bottom: 1px solid var(--speel-color-divider);
+  }
+
+  /* Without JavaScript the menu stays visible. */
+  .js .site-header:not(.is-open) .site-header__panel { display: none; }
+  html:not(.js) .site-header__panel { position: static; }
+  html:not(.js) .site-header { position: static; flex-wrap: wrap; }
+
+  .site-header__nav { display: block; }
+  .site-menu { display: block; }
+  .site-menu li { flex-wrap: wrap; border-bottom: 1px solid var(--speel-color-divider); }
+  .site-menu a { flex: 1; padding-left: 0; }
+  .site-menu li:not(.menu-item-has-children) > a::after { content: none; }
+  .site-menu .site-menu__toggle { width: 44px; height: 44px; }
+  .site-menu__toggle::after { margin: 0; opacity: 1; }
+  .site-menu .is-open > .site-menu__toggle::after { transform: rotate(45deg); }
+
+  .site-menu .sub-menu { position: static; width: 100%; padding: 0 0 0.5rem 1rem; }
+  .site-menu .sub-menu a { padding: 0.5rem 0; }
+  .site-menu li:is(:hover, :focus-within) > .sub-menu { display: none; }
+  .site-menu li.is-open > .sub-menu { display: block; }
+  .site-menu .sub-menu li { border: 0; }
+  html:not(.js) .site-menu .sub-menu { display: block; }
+
+  .site-header .site-languages { align-self: flex-start; }
+}
+
+@media (max-width: 600px) {
+  /* The admin bar scrolls away on small screens. */
+  .admin-bar .site-header { top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu a::after,
+  .site-menu__toggle::after { transition: none; }
+}

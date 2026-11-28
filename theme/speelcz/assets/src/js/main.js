@@ -1,2 +1,4 @@
-/* Global theme behaviour can be added here after the Figma design is approved. */
+import './header';
+
+// Lets CSS tell whether collapsible parts can be opened again.
 document.documentElement.classList.add('js');

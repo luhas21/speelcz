@@ -6,16 +6,31 @@
  */
 @import "tailwindcss/theme.css";
 @import "tailwindcss/utilities.css" source(none);
+@import "./header.css";
+@import "./footer.css";
 
 @source "../../../**/*.php";
 @source "../**/*.{js,jsx}";
 
+/*
+ * Colour variants of a page. The palette itself is defined in theme.json.
+ */
 :root {
-  --speel-color-text: #17212b;
-  --speel-color-background: #ffffff;
-  --speel-color-accent: #e65b2a;
-  --speel-color-muted: #65717d;
-  --speel-content-width: 1180px;
+  --speel-color-background: var(--wp--preset--color--neutral-01);
+  --speel-color-text: var(--wp--preset--color--black);
+  --speel-color-muted: var(--wp--preset--color--neutral-05);
+  --speel-color-link: var(--wp--preset--color--primary-01);
+  --speel-color-highlight: var(--wp--preset--color--sapphire-light);
+  --speel-color-divider: rgb(17 17 17 / 15%);
+}
+
+.speel-variant-blue {
+  --speel-color-background: var(--wp--preset--color--tint-07);
+  --speel-color-text: var(--wp--preset--color--white);
+  --speel-color-muted: var(--wp--preset--color--tint-03);
+  --speel-color-link: var(--wp--preset--color--sapphire-dark);
+  --speel-color-highlight: var(--wp--preset--color--sapphire-dark);
+  --speel-color-divider: rgb(255 255 255 / 20%);
 }
 
 body {
