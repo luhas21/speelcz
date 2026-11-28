@@ -18,7 +18,7 @@ connected to LocalWP.
 - Use WordPress APIs instead of direct database or filesystem access where
   possible.
 - Keep Gutenberg editor and front-end output equivalent.
-- Use Tailwind classes that are discoverable by the configured content globs.
+- Use Tailwind classes that are discoverable by the `@source` globs in `tailwind.css`.
 
 ## Required verification
 

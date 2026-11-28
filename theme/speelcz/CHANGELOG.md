@@ -4,6 +4,10 @@ Historie změn WordPress šablony SPEEL PRAHA. Formát vychází z principů Sem
 
 ## [Unreleased]
 
+### Changed
+
+- Styly se sestavují přes Tailwind CSS 4. Vyžaduje Safari 16.4+, Chrome 111+ nebo Firefox 128+.
+
 ## [0.2.0] - 2026-11-28
 
 ### Added

@@ -21,10 +21,11 @@
     "node": ">=22"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
     "@wordpress/scripts": "^30.0.0",
     "browser-sync": "^3.0.4",
     "concurrently": "^9.0.0",
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^4.3.5",
     "typescript": "~5.3.3"
   }
 }
