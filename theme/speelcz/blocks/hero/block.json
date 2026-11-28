@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "speelcz/hero",
+  "title": "SPEEL Hero",
+  "description": "Úvodní blok pro hlavní sdělení stránky.",
+  "category": "design",
+  "icon": "cover-image",
+  "textdomain": "speelcz",
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "" },
+    "heading": { "type": "string", "default": "" },
+    "text": { "type": "string", "default": "" },
+    "backgroundColor": { "type": "string", "default": "#0f172a" },
+    "eyebrowColor": { "type": "string", "default": "#fdba74" },
+    "headingColor": { "type": "string", "default": "#ffffff" },
+    "textColor": { "type": "string", "default": "#cbd5e1" },
+    "textAlign": { "type": "string", "enum": ["left", "center", "right"], "default": "left" }
+  },
+  "editorScript": "speelcz-editor",
+  "style": "speelcz-tailwind",
+  "render": "file:./render.php"
+}

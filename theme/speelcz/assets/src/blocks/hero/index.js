@@ -2,8 +2,8 @@ import { registerBlockType } from '@wordpress/blocks';
 import { InspectorControls, PanelColorSettings, RichText, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import metadata from '../../../../blocks/hero/block.json';
 
-const blockName = 'speelcz/hero';
 const textAlignmentClasses = {
   left: 'text-left',
   center: 'text-center',
@@ -15,22 +15,7 @@ const textAlignmentLayoutClasses = {
   right: 'ml-auto',
 };
 
-registerBlockType(blockName, {
-  apiVersion: 3,
-  title: __('SPEEL Hero', 'speelcz'),
-  description: __('Úvodní blok pro hlavní sdělení stránky.', 'speelcz'),
-  icon: 'cover-image',
-  category: 'design',
-  attributes: {
-    eyebrow: { type: 'string', source: 'html', selector: '.speelcz-hero__eyebrow' },
-    heading: { type: 'string', source: 'html', selector: 'h1' },
-    text: { type: 'string', source: 'html', selector: '.speelcz-hero__text' },
-    backgroundColor: { type: 'string', default: '#0f172a' },
-    eyebrowColor: { type: 'string', default: '#fdba74' },
-    headingColor: { type: 'string', default: '#ffffff' },
-    textColor: { type: 'string', default: '#cbd5e1' },
-    textAlign: { type: 'string', default: 'left' },
-  },
+registerBlockType(metadata, {
   edit: function Edit({ attributes, setAttributes }) {
     const textAlignmentClass = textAlignmentClasses[attributes.textAlign] || textAlignmentClasses.left;
     const textAlignmentLayoutClass = textAlignmentLayoutClasses[attributes.textAlign] || textAlignmentLayoutClasses.left;
@@ -110,35 +95,6 @@ registerBlockType(blockName, {
       </>
     );
   },
-  save: ({ attributes }) => {
-    const textAlignmentClass = textAlignmentClasses[attributes.textAlign] || textAlignmentClasses.left;
-    const textAlignmentLayoutClass = textAlignmentLayoutClasses[attributes.textAlign] || textAlignmentLayoutClasses.left;
-    const blockProps = useBlockProps.save({
-      className: `${textAlignmentClass} px-8 py-12 md:px-12 md:py-20`,
-      style: { backgroundColor: attributes.backgroundColor },
-    });
-
-    return (
-      <section {...blockProps}>
-        <RichText.Content
-          tagName="p"
-          className={`speelcz-hero__eyebrow mt-0 mb-4 w-fit text-sm font-semibold uppercase tracking-widest ${textAlignmentLayoutClass}`}
-          style={{ color: attributes.eyebrowColor }}
-          value={attributes.eyebrow}
-        />
-        <RichText.Content
-          tagName="h1"
-          className={`mt-0 mb-6 w-full max-w-4xl text-4xl font-bold tracking-tight md:text-6xl ${textAlignmentLayoutClass}`}
-          style={{ color: attributes.headingColor }}
-          value={attributes.heading}
-        />
-        <RichText.Content
-          tagName="p"
-          className={`speelcz-hero__text my-0 w-full max-w-2xl text-lg md:text-xl ${textAlignmentLayoutClass}`}
-          style={{ color: attributes.textColor }}
-          value={attributes.text}
-        />
-      </section>
-    );
-  },
+  // Rendered by blocks/hero/render.php, so markup changes never invalidate content.
+  save: () => null,
 });

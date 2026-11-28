@@ -34,6 +34,7 @@ Produkce tuto konstantu nepotřebuje. První instalace na nový web se dělá ru
 
 ```text
 theme/speelcz/     šablona
+theme/speelcz/blocks/  definice a PHP výstup bloků
 scripts/           kontrola, výpočet verze, balíček
 .github/workflows/ release workflow
 ```

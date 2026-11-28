@@ -54,15 +54,7 @@ function speelcz_enqueue_assets(): void {
 add_action('wp_enqueue_scripts', 'speelcz_enqueue_assets');
 
 function speelcz_register_blocks(): void {
-	if (! wp_script_is('speelcz-editor', 'registered')) {
-		return;
-	}
-
-	register_block_type('speelcz/hero', [
-		'api_version' => 3,
-		'editor_script' => 'speelcz-editor',
-		'style' => 'speelcz-tailwind',
-	]);
+	register_block_type(get_template_directory() . '/blocks/hero');
 }
 add_action('init', 'speelcz_register_blocks');
 
