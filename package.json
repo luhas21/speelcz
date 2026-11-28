@@ -1,15 +1,15 @@
 {
   "name": "speelcz-wordpress-theme",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Development tooling for the SPEEL PRAHA WordPress theme",
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "build": "npm run build:js && npm run build:css",
-    "build:js": "wp-scripts build editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist",
+    "build:js": "wp-scripts build editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist/js",
     "build:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --minify",
     "watch": "concurrently -k \"npm:watch:js\" \"npm:watch:css\" \"npm:watch:browser\"",
-    "watch:js": "WATCHPACK_POLLING=true wp-scripts start editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist",
+    "watch:js": "WATCHPACK_POLLING=true wp-scripts start editor=./theme/speelcz/assets/src/editor.js main=./theme/speelcz/assets/src/js/main.js --output-path=theme/speelcz/assets/dist/js",
     "watch:css": "tailwindcss -i theme/speelcz/assets/src/css/tailwind.css -o theme/speelcz/assets/dist/theme.css --watch",
     "watch:browser": "browser-sync start --config browsersync.config.js",
     "quality": "sh scripts/quality.sh",
@@ -21,10 +21,11 @@
     "node": ">=22"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
     "@wordpress/scripts": "^30.0.0",
     "browser-sync": "^3.0.4",
     "concurrently": "^9.0.0",
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^4.3.5",
     "typescript": "~5.3.3"
   }
 }

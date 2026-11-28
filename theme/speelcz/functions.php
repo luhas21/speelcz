@@ -34,13 +34,14 @@ function speelcz_register_assets(): void {
 		wp_register_style('speelcz-tailwind', $uri . '/theme.css', [], (string) filemtime($directory . '/theme.css'));
 	}
 
+	// Scripts have their own folder because the JS build empties its output directory.
 	foreach (['main', 'editor'] as $entry) {
-		$asset_file = $directory . '/' . $entry . '.asset.php';
-		if (! file_exists($asset_file) || ! file_exists($directory . '/' . $entry . '.js')) {
+		$asset_file = $directory . '/js/' . $entry . '.asset.php';
+		if (! file_exists($asset_file) || ! file_exists($directory . '/js/' . $entry . '.js')) {
 			continue;
 		}
 		$asset = require $asset_file;
-		wp_register_script('speelcz-' . $entry, $uri . '/' . $entry . '.js', $asset['dependencies'], $asset['version'], true);
+		wp_register_script('speelcz-' . $entry, $uri . '/js/' . $entry . '.js', $asset['dependencies'], $asset['version'], true);
 	}
 }
 add_action('init', 'speelcz_register_assets', 5);

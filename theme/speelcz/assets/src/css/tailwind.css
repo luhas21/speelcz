@@ -1,44 +1,48 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+ * Only the theme variables and utilities are imported. The preflight reset is
+ * left out because it would override theme typography and the block editor.
+ * No cascade layers are used for utilities: unlayered WordPress styles would
+ * otherwise always win over them.
+ */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css" source(none);
 
-@layer base {
-  :root {
-    --speel-color-text: #17212b;
-    --speel-color-background: #ffffff;
-    --speel-color-accent: #e65b2a;
-    --speel-color-muted: #65717d;
-    --speel-content-width: 1180px;
-  }
+@source "../../../**/*.php";
+@source "../**/*.{js,jsx}";
 
-  body {
-    @apply antialiased;
-  }
+:root {
+  --speel-color-text: #17212b;
+  --speel-color-background: #ffffff;
+  --speel-color-accent: #e65b2a;
+  --speel-color-muted: #65717d;
+  --speel-content-width: 1180px;
 }
 
-@layer components {
-  .wp-block-speelcz-hero .speelcz-hero__eyebrow {
-    width: fit-content;
-  }
+body {
+  @apply antialiased;
+}
 
-  .wp-block-speelcz-hero.text-left .speelcz-hero__eyebrow,
-  .wp-block-speelcz-hero.text-left h1,
-  .wp-block-speelcz-hero.text-left .speelcz-hero__text {
-    margin-left: 0;
-    margin-right: auto;
-  }
+.wp-block-speelcz-hero .speelcz-hero__eyebrow {
+  width: fit-content;
+}
 
-  .wp-block-speelcz-hero.text-center .speelcz-hero__eyebrow,
-  .wp-block-speelcz-hero.text-center h1,
-  .wp-block-speelcz-hero.text-center .speelcz-hero__text {
-    margin-left: auto;
-    margin-right: auto;
-  }
+.wp-block-speelcz-hero.text-left .speelcz-hero__eyebrow,
+.wp-block-speelcz-hero.text-left h1,
+.wp-block-speelcz-hero.text-left .speelcz-hero__text {
+  margin-left: 0;
+  margin-right: auto;
+}
 
-  .wp-block-speelcz-hero.text-right .speelcz-hero__eyebrow,
-  .wp-block-speelcz-hero.text-right h1,
-  .wp-block-speelcz-hero.text-right .speelcz-hero__text {
-    margin-left: auto;
-    margin-right: 0;
-  }
+.wp-block-speelcz-hero.text-center .speelcz-hero__eyebrow,
+.wp-block-speelcz-hero.text-center h1,
+.wp-block-speelcz-hero.text-center .speelcz-hero__text {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wp-block-speelcz-hero.text-right .speelcz-hero__eyebrow,
+.wp-block-speelcz-hero.text-right h1,
+.wp-block-speelcz-hero.text-right .speelcz-hero__text {
+  margin-left: auto;
+  margin-right: 0;
 }
