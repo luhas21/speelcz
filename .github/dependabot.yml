@@ -1,11 +1,20 @@
+# GitHub reads this file from the default branch (main); updates target stage.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: stage
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # ESLint from @wordpress/scripts 30 breaks with newer TypeScript.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
   - package-ecosystem: github-actions
     directory: /
+    target-branch: stage
     schedule:
       interval: monthly

@@ -25,11 +25,10 @@ connected to LocalWP.
 Before handing work back, run:
 
 ```bash
-npm run lint
-npm run build
+npm run quality
 ```
 
-For PHP changes also run PHP syntax checks. For security-sensitive changes,
+For security-sensitive changes,
 report the affected capability checks, nonces, sanitization and escaping.
 
 ## Agent review format

@@ -1,35 +1,33 @@
 # Quality gates
 
-The project uses two complementary review layers.
+## Automatické kontroly
 
-## Local pre-push gate
+`npm run quality` je jediná definice kontroly:
 
-Po `npm install` je nastavený verzovaný Git hook `.githooks/pre-push`.
-Před každým `git push` spustí `npm run quality`, který provede PHP/JS kontrolu,
-Gutenberg a Tailwind build a kontrolu náhodných duplicitních souborů. Pokud
-kontrola selže, push se zastaví.
+- PHP syntaxe šablony;
+- ESLint pro JavaScript (formátovací pravidlo Prettier je vypnuté);
+- build Gutenberg skriptů a Tailwind CSS;
+- kontrola náhodných duplicitních souborů (`* 2.*`).
 
-Hook lze vědomě obejít pouze pomocí `git push --no-verify`; to se používá jen
+Spouští se:
+
+- lokálně před každým `git push` přes `.githooks/pre-push` (nastaví ho `npm install`);
+- v GitHub Actions při pushi do `main` a `stage`, u pull requestů a u tagů. CI navíc ověří shodu verzí. Release vznikne jen po úspěšné kontrole.
+
+Hook lze vědomě obejít pomocí `git push --no-verify`; to se používá jen
 pro diagnostiku a musí být uvedeno v předání změny.
 
-## Automated gates
+Dependabot sleduje npm závislosti a GitHub Actions. Jeho konfigurace platí až
+po sloučení do výchozí větve `main`. TypeScript je záměrně držen na 5.3,
+s novější verzí ESLint z `@wordpress/scripts` 30 nefunguje.
 
-GitHub Actions runs a lightweight release build on stage pushes. Pull requests
-and manual runs use the deeper quality workflow, which checks:
+Zatím se nepoužívá PHPStan, WordPress Coding Standards ani integrační testy.
+Doplní se, až přibude PHP logika (formuláře, endpointy, databázové dotazy).
 
-- PHP syntax for the theme;
-- Gutenberg and Tailwind build;
-- JavaScript build and syntax;
-- production dependency audit;
-- CodeQL analysis for PHP and JavaScript;
-- dependency update monitoring through Dependabot.
+## Agentické review (ruční)
 
-These checks are mechanical and should remain required. They do not replace a
-human visual check in LocalWP or a contextual agent review.
-
-## Agent review gates
-
-For each meaningful task, the coordinator may delegate isolated reviews:
+Nic z této části se nespouští automaticky. U významnějšího úkolu může
+koordinátor na vyžádání delegovat oddělené kontroly:
 
 - WordPress security: escaping, sanitization, nonces, capabilities, SQL and
   filesystem access;
