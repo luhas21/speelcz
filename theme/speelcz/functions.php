@@ -84,6 +84,16 @@ const SPEELCZ_THEME_SLUG = 'speelcz';
 add_filter('update_themes_github.com', 'speelcz_theme_github_update_from_core', 10, 4);
 add_filter('pre_set_site_transient_update_themes', 'speelcz_theme_github_update_transient');
 add_filter('site_transient_update_themes', 'speelcz_theme_github_update_transient');
+add_action('load-update-core.php', 'speelcz_theme_prepare_manual_update_check');
+
+function speelcz_theme_prepare_manual_update_check(): void {
+	if (! isset($_GET['force-check'])) {
+		return;
+	}
+
+	delete_site_transient('speelcz_theme_github_release_v2_stage');
+	delete_site_transient('speelcz_theme_github_release_v2_stable');
+}
 
 /**
  * Provide a custom update response through WordPress' native Update URI API.
@@ -167,9 +177,12 @@ function speelcz_theme_github_update_transient($transient) {
  */
 function speelcz_theme_github_release(string $channel): ?array {
 	$cache_key = 'speelcz_theme_github_release_v2_' . $channel;
-	$cached = get_site_transient($cache_key);
-	if (is_array($cached)) {
-		return $cached;
+	$manual_check = is_admin() && isset($_GET['force-check']);
+	if (! $manual_check) {
+		$cached = get_site_transient($cache_key);
+		if (is_array($cached)) {
+			return $cached;
+		}
 	}
 
 	$response = wp_remote_get(
