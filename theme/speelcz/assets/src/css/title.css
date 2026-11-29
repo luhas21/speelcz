@@ -1,0 +1,126 @@
+/*
+ * speelcz/title: every line in its own box, shifted like a staircase.
+ */
+.wp-block-speelcz-title { --speel-title-padding: 0.4em; }
+
+.wp-block-speelcz-title .speel-title__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.wp-block-speelcz-title.is-placed-center .speel-title__heading { margin-inline: auto; }
+.wp-block-speelcz-title.is-placed-right .speel-title__heading { margin-left: auto; }
+
+.wp-block-speelcz-title .speel-title__line {
+  --speel-shift: calc(min(var(--speel-offset, 100px), 8vw) * var(--speel-line, 0));
+  box-sizing: border-box;
+  max-width: calc(100% - var(--speel-shift));
+  margin-left: var(--speel-shift);
+  padding: var(--speel-title-padding) 1em;
+  overflow-wrap: anywhere;
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+}
+
+/* Neighbouring boxes share one line. */
+.wp-block-speelcz-title .speel-title__line + .speel-title__line { margin-top: -1px; }
+
+.wp-block-speelcz-title.speel-title--small .speel-title__heading { font-size: var(--wp--preset--font-size--h-3); }
+.wp-block-speelcz-title.speel-title--section .speel-title__heading { font-size: var(--wp--preset--font-size--h-1); }
+
+.wp-block-speelcz-title.speel-title--display .speel-title__heading {
+  font-size: var(--wp--preset--font-size--display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.wp-block-speelcz-title.speel-title--display .speel-title__line { padding: 0.15em 0.6em; }
+
+.wp-block-speelcz-title.speel-title--filled .speel-title__line {
+  color: var(--wp--preset--color--white);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--wp--preset--color--primary-02) 55%, var(--wp--preset--color--primary-01)), var(--wp--preset--color--primary-02));
+  border-color: var(--wp--preset--color--tint-04);
+}
+
+/* Text beside the first line: the heading shares the columns of the wrapper. */
+.wp-block-speelcz-title .speel-title__aside {
+  margin: 16px 0 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--x-large, 1.375rem);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  .wp-block-speelcz-title.has-aside .speel-title__inner {
+    display: grid;
+    grid-template-columns: max-content minmax(18rem, 1fr);
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .wp-block-speelcz-title.has-aside.is-placed-center .speel-title__inner { margin-inline: auto; }
+  .wp-block-speelcz-title.has-aside.is-placed-right .speel-title__inner { margin-left: auto; }
+
+  .wp-block-speelcz-title.has-aside .speel-title__heading {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 1 / span var(--speel-rows, 1);
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    justify-items: start;
+    width: auto;
+    margin: 0;
+  }
+
+  .wp-block-speelcz-title.has-aside .speel-title__line { grid-column: 1 / -1; align-self: end; }
+  .wp-block-speelcz-title.has-aside .speel-title__line:first-child { grid-column: 1; }
+
+  .wp-block-speelcz-title.has-aside .speel-title__aside {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    padding-left: clamp(24px, 5vw, 64px);
+    max-width: 30rem;
+    contain: inline-size;
+  }
+}
+
+/* Paragraph under the last line, as wide as the text of its box. */
+.wp-block-speelcz-title .speel-title__inner { width: fit-content; max-width: 100%; }
+.wp-block-speelcz-title.is-placed-center .speel-title__inner { margin-inline: auto; }
+.wp-block-speelcz-title.is-placed-right .speel-title__inner { margin-left: auto; }
+
+.wp-block-speelcz-title .speel-title__below {
+  margin: 56px 0 0;
+  font-size: var(--wp--preset--font-size--large, 1.25rem);
+  font-weight: 300;
+  line-height: 1.45;
+  contain: inline-size;
+}
+
+@media (min-width: 768px) {
+  .wp-block-speelcz-title .speel-title__below {
+    grid-column: 1 / -1;
+    margin-left: calc(min(var(--speel-offset, 100px), 8vw) * (var(--speel-rows, 1) - 1));
+    padding-inline: 40px;
+    text-align: justify;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wp-block-speelcz-title .speel-title__below { margin-left: calc(var(--speel-offset, 100px) * (var(--speel-rows, 1) - 1)); }
+}
+
+.speel-title__buttons { display: flex; gap: 8px; margin-top: 12px; }
+
+@media (min-width: 1024px) {
+  .wp-block-speelcz-title .speel-title__line { --speel-shift: calc(var(--speel-offset, 100px) * var(--speel-line, 0)); }
+}

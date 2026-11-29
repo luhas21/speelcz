@@ -11,12 +11,15 @@
 
 declare(strict_types=1);
 
-$align = in_array($attributes['verticalAlign'], ['center', 'bottom'], true) ? $attributes['verticalAlign'] : 'top';
+$align = in_array($attributes['verticalAlign'], ['top', 'bottom'], true) ? $attributes['verticalAlign'] : 'center';
 $classes = [
 	'speel-col-' . min(3, max(1, (int) $attributes['columns'])),
 	'speel-row-' . min(12, max(1, (int) $attributes['rows'])),
 	'speel-align-' . $align,
 ];
+if (in_array($attributes['border'], ['on', 'off'], true)) {
+	$classes[] = 'speel-border-' . $attributes['border'];
+}
 if ($attributes['fill']) {
 	$classes[] = 'is-filled';
 }

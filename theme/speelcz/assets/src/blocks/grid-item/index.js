@@ -7,20 +7,20 @@ import {
   useBlockProps,
   useInnerBlocksProps,
 } from '@wordpress/block-editor';
-import { PanelBody, RangeControl, ToggleControl } from '@wordpress/components';
+import { PanelBody, RangeControl, SelectControl, ToggleControl } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 import metadata from '../../../../blocks/grid-item/block.json';
 
 registerBlockType(metadata, {
   edit: function Edit({ attributes, setAttributes, clientId }) {
-    const { columns, rows, verticalAlign, fill } = attributes;
+    const { columns, rows, verticalAlign, border, fill } = attributes;
     const isEmpty = useSelect(
       (select) => select('core/block-editor').getBlockCount(clientId) === 0,
       [clientId],
     );
     const blockProps = useBlockProps({
-      className: `speel-col-${columns} speel-row-${rows} speel-align-${verticalAlign}${fill ? ' is-filled' : ''}`,
+      className: `speel-col-${columns} speel-row-${rows} speel-align-${verticalAlign}${border === 'auto' ? '' : ` speel-border-${border}`}${fill ? ' is-filled' : ''}`,
     });
     const innerBlocksProps = useInnerBlocksProps(blockProps, {
       templateLock: false,
@@ -32,7 +32,7 @@ registerBlockType(metadata, {
         <BlockControls>
           <BlockVerticalAlignmentToolbar
             value={verticalAlign}
-            onChange={(value) => setAttributes({ verticalAlign: value || 'top' })}
+            onChange={(value) => setAttributes({ verticalAlign: value || 'center' })}
           />
         </BlockControls>
         <InspectorControls>
@@ -51,8 +51,18 @@ registerBlockType(metadata, {
               max={12}
               onChange={(value) => setAttributes({ rows: value || 1 })}
             />
+            <SelectControl
+              label={__('Rámeček', 'speelcz')}
+              value={border}
+              options={[
+                { label: __('Podle mřížky', 'speelcz'), value: 'auto' },
+                { label: __('Zobrazit', 'speelcz'), value: 'on' },
+                { label: __('Skrýt', 'speelcz'), value: 'off' },
+              ]}
+              onChange={(value) => setAttributes({ border: value })}
+            />
             <ToggleControl
-              label={__('Bez okrajů, obrázek vyplní buňku', 'speelcz')}
+              label={__('Bez vnitřního odsazení, obrázek vyplní buňku', 'speelcz')}
               checked={fill}
               onChange={(value) => setAttributes({ fill: value })}
             />

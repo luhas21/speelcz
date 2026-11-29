@@ -1,4 +1,4 @@
-import { SelectControl } from '@wordpress/components';
+import { SelectControl, ToggleControl } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { PluginDocumentSettingPanel } from '@wordpress/editor';
 import { useEffect } from '@wordpress/element';
@@ -47,6 +47,12 @@ function PageVariantPanel() {
           { label: __('Modrá', 'speelcz'), value: 'blue' },
         ]}
         onChange={(value) => editPost({ meta: { speelcz_variant: value } })}
+      />
+      <ToggleControl
+        label={__('Skrýt název stránky', 'speelcz')}
+        help={__('Použijte, když má stránka vlastní nadpis v obsahu.', 'speelcz')}
+        checked={Boolean(meta?.speelcz_hide_title)}
+        onChange={(value) => editPost({ meta: { speelcz_hide_title: value } })}
       />
     </PluginDocumentSettingPanel>
   );

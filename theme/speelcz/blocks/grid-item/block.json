@@ -11,7 +11,8 @@
   "attributes": {
     "columns": { "type": "number", "default": 1 },
     "rows": { "type": "number", "default": 1 },
-    "verticalAlign": { "type": "string", "enum": ["top", "center", "bottom"], "default": "top" },
+    "verticalAlign": { "type": "string", "enum": ["top", "center", "bottom"], "default": "center" },
+    "border": { "type": "string", "enum": ["auto", "on", "off"], "default": "auto" },
     "fill": { "type": "boolean", "default": false }
   },
   "supports": {

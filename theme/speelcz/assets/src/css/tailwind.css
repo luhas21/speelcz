@@ -9,6 +9,9 @@
 @import "./header.css";
 @import "./footer.css";
 @import "./grid.css";
+@import "./title.css";
+@import "./separator.css";
+@import "./quote.css";
 
 @source "../../../**/*.php";
 @source "../**/*.{js,jsx}";

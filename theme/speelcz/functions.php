@@ -76,11 +76,17 @@ function speelcz_enqueue_variant_panel(): void {
 add_action('enqueue_block_editor_assets', 'speelcz_enqueue_variant_panel');
 
 function speelcz_register_blocks(): void {
-	foreach (['hero', 'grid', 'grid-item'] as $block) {
+	foreach (['hero', 'grid', 'grid-item', 'title'] as $block) {
 		register_block_type(get_template_directory() . '/blocks/' . $block);
 	}
 }
 add_action('init', 'speelcz_register_blocks');
+
+function speelcz_register_block_styles(): void {
+	register_block_style('core/separator', ['name' => 'speel-plane', 'label' => __('Letadlo', 'speelcz')]);
+	register_block_style('core/paragraph', ['name' => 'speel-quote', 'label' => __('Zvýrazněný citát', 'speelcz')]);
+}
+add_action('init', 'speelcz_register_block_styles');
 
 function speelcz_content_width(): void {
 	$GLOBALS['content_width'] = 1200;

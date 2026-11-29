@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "speelcz/title",
+  "title": "SPEEL Rámečkovaný nadpis",
+  "description": "Nadpis, jehož každý řádek je v samostatném odsazeném rámečku.",
+  "category": "design",
+  "icon": "heading",
+  "textdomain": "speelcz",
+  "attributes": {
+    "lines": { "type": "array", "items": { "type": "string" }, "default": [""] },
+    "aside": { "type": "string", "default": "" },
+    "below": { "type": "string", "default": "" },
+    "level": { "type": "number", "enum": [1, 2, 3], "default": 2 },
+    "size": { "type": "string", "enum": ["display", "section", "small"], "default": "section" },
+    "variant": { "type": "string", "enum": ["outline", "filled"], "default": "outline" },
+    "offset": { "type": "number", "default": 100 },
+    "align": { "type": "string", "enum": ["left", "center", "right"], "default": "left" }
+  },
+  "supports": {
+    "anchor": true,
+    "html": false,
+    "spacing": { "margin": ["top", "bottom"] }
+  },
+  "editorScript": "speelcz-editor",
+  "style": "speelcz-tailwind",
+  "render": "file:./render.php"
+}

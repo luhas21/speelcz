@@ -1,5 +1,7 @@
 <?php
 /**
+ * Settings of a single page: light or blue colour variant and hiding the title.
+ *
  * Light or blue colour variant of a single page. The colours of both variants
  * are in assets/src/css/tailwind.css, the editor control in
  * assets/src/page-variant/index.js.
@@ -10,6 +12,7 @@
 declare(strict_types=1);
 
 const SPEELCZ_VARIANT_META = 'speelcz_variant';
+const SPEELCZ_HIDE_TITLE_META = 'speelcz_hide_title';
 
 function speelcz_sanitize_variant(mixed $value): string {
 	return $value === 'blue' ? 'blue' : 'light';
@@ -24,6 +27,14 @@ function speelcz_register_variant_meta(): void {
 		'default' => 'light',
 		'show_in_rest' => true,
 		'sanitize_callback' => 'speelcz_sanitize_variant',
+		'auth_callback' => static fn (bool $allowed, string $key, int $post_id): bool => current_user_can('edit_post', $post_id),
+	]);
+	register_post_meta('page', SPEELCZ_HIDE_TITLE_META, [
+		'type' => 'boolean',
+		'single' => true,
+		'default' => false,
+		'show_in_rest' => true,
+		'sanitize_callback' => 'rest_sanitize_boolean',
 		'auth_callback' => static fn (bool $allowed, string $key, int $post_id): bool => current_user_can('edit_post', $post_id),
 	]);
 }

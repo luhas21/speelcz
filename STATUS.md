@@ -6,8 +6,8 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 ## Kde začít příště
 
 1. Návrh bloků v [docs/bloky.md](docs/bloky.md) je schválený.
-2. Vyzkoušet v editoru bloky _SPEEL Mřížka_ a _SPEEL Buňka_, potom další bloky
-   podle návrhu (další je rámečkovaný nadpis) a stránky About Us a Kontakty.
+2. Vyzkoušet v editoru bloky _SPEEL Mřížka_ a _SPEEL Rámečkovaný nadpis_, potom další
+   bloky podle návrhu (další je karta) a stránky About Us a Kontakty.
 3. Vyzkoušet v editoru přepínač _Vzhled stránky → Barevná varianta_ a písma.
 
 ## Zadání
@@ -40,7 +40,14 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 - Přepínač varianty má vlastní skript `page-variant.js` (jen v editoru stránek).
 - Šablona se základními stránkami (index, stránka, 404) a hlavním menu.
 - Mřížka a buňka (`blocks/grid/`, `blocks/grid-item/`, `assets/src/css/grid.css`):
-  vzhled s linkami nebo s mezerou 40 px, šířka a výška buňky, na mobilu pod sebou.
+  vzhled s linkami nebo s mezerou 40 px, šířka a výška buňky, rámeček po buňkách,
+  obsah svisle na střed, na mobilu pod sebou.
+- V panelu _Vzhled stránky_ jde skrýt název stránky (`inc/page-variant.php`).
+- Rámečkovaný nadpis (`blocks/title/`, `assets/src/css/title.css`): řádky
+  v odsazených rámečcích, tři velikosti, obrys nebo modrá výplň, nepovinný text vedle
+  prvního řádku a odstavec zarovnaný pod posledním rámečkem.
+- Styl _Letadlo_ základního bloku Oddělovač (`assets/src/css/separator.css`).
+- Styl _Zvýrazněný citát_ základního bloku Odstavec (`assets/src/css/quote.css`).
 - Blok SPEEL Hero, dynamický (`blocks/hero/`), s barvami a zarovnáním.
 - Tailwind CSS 4 bez preflight, oddělený build JavaScriptu a CSS, BrowserSync.
 - Updater přímo v šabloně: kanály `stage` a `stable`.

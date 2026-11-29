@@ -7,7 +7,7 @@ while (have_posts()) :
 	<main class="site-main">
 		<div class="site-main__inner">
 			<article <?php post_class(); ?> id="post-<?php the_ID(); ?>">
-				<?php if (! is_front_page()) : ?>
+				<?php if (! is_front_page() && ! get_post_meta(get_the_ID(), SPEELCZ_HIDE_TITLE_META, true)) : ?>
 					<h1><?php the_title(); ?></h1>
 				<?php endif; ?>
 				<?php the_content(); ?>

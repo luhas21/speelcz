@@ -39,6 +39,11 @@
 .wp-block-speelcz-grid > .speel-row-11 { grid-row: span 11; }
 .wp-block-speelcz-grid > .speel-row-12 { grid-row: span 12; }
 
+/* Frame chosen on the cell itself, whatever the grid does. */
+.wp-block-speelcz-grid > .wp-block-speelcz-grid-item.speel-border-on { padding: 24px; outline: 1px solid var(--speel-color-divider); }
+.wp-block-speelcz-grid > .wp-block-speelcz-grid-item.speel-border-off { outline: 0; }
+
+.wp-block-speelcz-grid > .speel-align-top { justify-content: flex-start; }
 .wp-block-speelcz-grid > .speel-align-center { justify-content: center; }
 .wp-block-speelcz-grid > .speel-align-bottom { justify-content: flex-end; }
 
