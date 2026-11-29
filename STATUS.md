@@ -6,11 +6,8 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 ## Kde začít příště
 
 1. Vyzkoušet v editoru přepínač _Vzhled stránky → Barevná varianta_ a písma.
-2. Zkontrolovat hlavičku na lokálním webu: menu s podpoložkami, TranslatePress
-   s angličtinou, animaci „+“ porovnat s prototypem ve Figmě.
-3. Naplnit patičku ve _Vzhled → Widgety_ (čtyři sloupce) a zkontrolovat ji.
-   Od designérky chybí obsah sloupce _Products & Services_.
-4. Sada obecných bloků, potom stránky About Us a Kontakty.
+2. Od designérky chybí obsah sloupce _Products & Services_.
+3. Sada obecných bloků, potom stránky About Us a Kontakty.
 
 ## Zadání
 
@@ -36,7 +33,8 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
   TranslatePress (`inc/header.php`, `assets/src/css/header.css`).
 - Patička: čtyři oblasti widgetů, slogan a copyright v _Přizpůsobit → Patička_,
   bílé logo společné s modrou hlavičkou (`inc/footer.php`,
-  `assets/src/css/footer.css`). Kontakty se zadávají jen do widgetů, ne do kódu.
+  `assets/src/css/footer.css`). Odkazy mají šipku z Figmy, při najetí `//`
+  a modrý text podle návrhu designérky. Kontakty se zadávají jen do widgetů, ne do kódu.
 - Přepínač varianty má vlastní skript `page-variant.js` (jen v editoru stránek).
 - Šablona se základními stránkami (index, stránka, 404) a hlavním menu.
 - Blok SPEEL Hero, dynamický (`blocks/hero/`), s barvami a zarovnáním.
@@ -55,9 +53,8 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 ## Otevřené
 
-- [ ] Na stage nejde uložit blokové widgety: firewall hostingu blokuje
-      `wp-json/batch/v1` (403). Požádat hosting o povolení; mezitím plugin
-      Klasické widgety. Ověřit, že se ukládají stránky.
+- [x] Ukládání blokových widgetů na stage funguje; hosting povolil
+      `wp-json/batch/v1`.
 - [ ] První instalace na produkci (záloha, WordPress 6.6+, PHP 8.1+).
 - [ ] Ověřit, zda se složka projektu nesynchronizuje přes iCloud (vznikaly
       kopie souborů s „ 2“ v názvu).
