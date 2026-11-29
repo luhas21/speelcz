@@ -8,6 +8,7 @@
 @import "tailwindcss/utilities.css" source(none);
 @import "./header.css";
 @import "./footer.css";
+@import "./grid.css";
 
 @source "../../../**/*.php";
 @source "../**/*.{js,jsx}";

@@ -1,0 +1,53 @@
+/*
+ * speelcz/grid and speelcz/grid-item, shared by the editor and the front end.
+ */
+.wp-block-speelcz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wp-block-speelcz-grid.speel-grid--gap { gap: 40px; }
+
+/* The 1px gap is filled by the cell outlines, so empty places stay without lines. */
+.wp-block-speelcz-grid.speel-grid--lines { gap: 1px; padding: 1px; }
+.speel-grid--lines > .wp-block-speelcz-grid-item { padding: 24px; outline: 1px solid var(--speel-color-divider); }
+
+.wp-block-speelcz-grid > .wp-block-speelcz-grid-item {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.wp-block-speelcz-grid-item > * { margin-block: 0 16px; }
+.wp-block-speelcz-grid-item > :last-child { margin-bottom: 0; }
+.wp-block-speelcz-grid-item > figure { margin-inline: 0; }
+
+.wp-block-speelcz-grid > .speel-col-2 { grid-column: span 2; }
+.wp-block-speelcz-grid > .speel-col-3 { grid-column: span 3; }
+.wp-block-speelcz-grid > .speel-row-2 { grid-row: span 2; }
+.wp-block-speelcz-grid > .speel-row-3 { grid-row: span 3; }
+.wp-block-speelcz-grid > .speel-row-4 { grid-row: span 4; }
+.wp-block-speelcz-grid > .speel-row-5 { grid-row: span 5; }
+.wp-block-speelcz-grid > .speel-row-6 { grid-row: span 6; }
+.wp-block-speelcz-grid > .speel-row-7 { grid-row: span 7; }
+.wp-block-speelcz-grid > .speel-row-8 { grid-row: span 8; }
+.wp-block-speelcz-grid > .speel-row-9 { grid-row: span 9; }
+.wp-block-speelcz-grid > .speel-row-10 { grid-row: span 10; }
+.wp-block-speelcz-grid > .speel-row-11 { grid-row: span 11; }
+.wp-block-speelcz-grid > .speel-row-12 { grid-row: span 12; }
+
+.wp-block-speelcz-grid > .speel-align-center { justify-content: center; }
+.wp-block-speelcz-grid > .speel-align-bottom { justify-content: flex-end; }
+
+/* !important beats the padding chosen in the editor, which is an inline style. */
+.wp-block-speelcz-grid > .wp-block-speelcz-grid-item.is-filled { padding: 0 !important; }
+.wp-block-speelcz-grid-item.is-filled > .wp-block-image { display: flex; flex: 1; flex-direction: column; min-height: 200px; }
+.wp-block-speelcz-grid-item.is-filled > .wp-block-image img { flex: 1; width: 100%; height: 100% !important; object-fit: cover; }
+
+@media (max-width: 767.98px) {
+  .wp-block-speelcz-grid { grid-template-columns: minmax(0, 1fr); }
+  .wp-block-speelcz-grid > .wp-block-speelcz-grid-item { grid-column: auto; grid-row: auto; }
+}

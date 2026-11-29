@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "speelcz/grid",
+  "title": "SPEEL Mřížka",
+  "description": "Mřížka o 3 sloupcích, na mobilu se buňky skládají pod sebe.",
+  "category": "design",
+  "icon": "grid-view",
+  "textdomain": "speelcz",
+  "attributes": {
+    "variant": { "type": "string", "enum": ["lines", "gap"], "default": "lines" }
+  },
+  "supports": {
+    "anchor": true,
+    "html": false,
+    "spacing": { "margin": ["top", "bottom"] }
+  },
+  "editorScript": "speelcz-editor",
+  "style": "speelcz-tailwind",
+  "render": "file:./render.php"
+}

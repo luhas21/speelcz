@@ -5,9 +5,10 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 ## Kde začít příště
 
-1. Vyzkoušet v editoru přepínač _Vzhled stránky → Barevná varianta_ a písma.
-2. Od designérky chybí obsah sloupce _Products & Services_.
-3. Sada obecných bloků, potom stránky About Us a Kontakty.
+1. Návrh bloků v [docs/bloky.md](docs/bloky.md) je schválený.
+2. Vyzkoušet v editoru bloky _SPEEL Mřížka_ a _SPEEL Buňka_, potom další bloky
+   podle návrhu (další je rámečkovaný nadpis) a stránky About Us a Kontakty.
+3. Vyzkoušet v editoru přepínač _Vzhled stránky → Barevná varianta_ a písma.
 
 ## Zadání
 
@@ -19,7 +20,8 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
   pod sebe. Chování mřížky podle sekce „Build the perfect tools“ na raycast.com.
 - Web je primárně česky, mutace v angličtině přes TranslatePress. Všechny texty
   v kódu musí být přeložitelné.
-- U Kontaktů se ještě doplní sekce, fotografie lidí a výběr z dvou rozložení.
+- Uživatel si libovolný obsah (i kontakty) vyplňuje kdekoli sám v administraci.
+- Sloupce patičky si uživatel plní sám widgety (např. blokem s menu).
 
 ## Hotovo
 
@@ -37,6 +39,8 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
   a modrý text podle návrhu designérky. Kontakty se zadávají jen do widgetů, ne do kódu.
 - Přepínač varianty má vlastní skript `page-variant.js` (jen v editoru stránek).
 - Šablona se základními stránkami (index, stránka, 404) a hlavním menu.
+- Mřížka a buňka (`blocks/grid/`, `blocks/grid-item/`, `assets/src/css/grid.css`):
+  vzhled s linkami nebo s mezerou 40 px, šířka a výška buňky, na mobilu pod sebou.
 - Blok SPEEL Hero, dynamický (`blocks/hero/`), s barvami a zarovnáním.
 - Tailwind CSS 4 bez preflight, oddělený build JavaScriptu a CSS, BrowserSync.
 - Updater přímo v šabloně: kanály `stage` a `stable`.
@@ -47,7 +51,7 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 ## Aktuální stav
 
-- Poslední produkční release: `v0.4.0`.
+- Poslední produkční release: `v0.5.0`.
 - Stage web má ve `wp-config.php` `SPEELCZ_UPDATE_CHANNEL` = `stage`; produkce
   tuto konstantu mít nesmí.
 

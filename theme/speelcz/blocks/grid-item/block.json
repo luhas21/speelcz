@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "speelcz/grid-item",
+  "title": "SPEEL Buňka",
+  "description": "Jedna buňka mřížky. Přijme jakýkoli blok.",
+  "category": "design",
+  "icon": "screenoptions",
+  "textdomain": "speelcz",
+  "parent": ["speelcz/grid"],
+  "attributes": {
+    "columns": { "type": "number", "default": 1 },
+    "rows": { "type": "number", "default": 1 },
+    "verticalAlign": { "type": "string", "enum": ["top", "center", "bottom"], "default": "top" },
+    "fill": { "type": "boolean", "default": false }
+  },
+  "supports": {
+    "anchor": true,
+    "html": false,
+    "reusable": false,
+    "color": { "background": true, "text": true, "link": true },
+    "spacing": { "padding": true }
+  },
+  "editorScript": "speelcz-editor",
+  "style": "speelcz-tailwind",
+  "render": "file:./render.php"
+}
