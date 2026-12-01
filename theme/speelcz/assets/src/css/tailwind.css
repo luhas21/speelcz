@@ -37,6 +37,16 @@
   --speel-color-divider: rgb(255 255 255 / 20%);
 }
 
+/*
+ * Paper grain of the blue variant: a 256px tile cut from the designer's "Rectangle 1203"
+ * bitmap with the Figma overlay baked in (50 % opacity, 0.5px blur). The colour stays in
+ * `background-color` from theme.json; the grain is a layer over it.
+ */
+body.speel-variant-blue {
+  background-image: url("../images/paper-grain.png");
+  background-size: 256px 256px;
+}
+
 body {
   @apply antialiased;
 }

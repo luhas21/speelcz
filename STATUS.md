@@ -46,6 +46,10 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 - Rámečkovaný nadpis (`blocks/title/`, `assets/src/css/title.css`): řádky
   v odsazených rámečcích, tři velikosti, obrys nebo modrá výplň, nepovinný text vedle
   prvního řádku a odstavec zarovnaný pod posledním rámečkem.
+- Vzhled podle Figmy (About Us, `references/figma/`): zrnitý podklad modré varianty
+  (`tailwind.css`, dlaždice `assets/images/paper-grain.png` vyříznutá z bitmapy
+  „Rectangle 1203“, průhlednost 50 % a rozostření 0,5 px zapečené do obrázku), nadpisy s radiálním gradientem, linkou 0,6 px
+  a stínem Elevation 01, plné rámečky na modré stránce (`title.css`).
 - Styl _Letadlo_ základního bloku Oddělovač (`assets/src/css/separator.css`).
 - Styl _Zvýrazněný citát_ základního bloku Odstavec (`assets/src/css/quote.css`).
 - Blok SPEEL Hero, dynamický (`blocks/hero/`), s barvami a zarovnáním.
@@ -63,6 +67,7 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
   tuto konstantu mít nesmí.
 
 ## Otevřené
+
 
 - [x] Ukládání blokových widgetů na stage funguje; hosting povolil
       `wp-json/batch/v1`.
