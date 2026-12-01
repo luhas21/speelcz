@@ -1,7 +1,13 @@
 /*
  * speelcz/title: every line in its own box, shifted like a staircase.
  */
-.wp-block-speelcz-title { --speel-title-padding: 0.4em; }
+.wp-block-speelcz-title { --speel-title-padding: 0.4em; --speel-line-width: 1px; }
+
+/* One device pixel on high-density screens. A border thinner than a device pixel is rounded up
+   by the browser while the overlap of neighbouring boxes is not, which gave a double line. */
+@media (min-resolution: 2dppx) {
+  .wp-block-speelcz-title { --speel-line-width: 0.5px; }
+}
 
 .wp-block-speelcz-title .speel-title__heading {
   display: flex;
@@ -25,7 +31,8 @@
   margin-left: var(--speel-shift);
   padding: var(--speel-title-padding) 1em;
   overflow-wrap: anywhere;
-  border: 0.6px solid color-mix(in srgb, currentColor 50%, transparent);
+  --speel-line-color: color-mix(in srgb, currentColor 50%, transparent);
+  border: var(--speel-line-width) solid var(--speel-line-color);
 }
 
 /* Elevation 01 from Figma: soft shadow under the frames. */
@@ -34,15 +41,16 @@
 
 /* Outline frames on the blue page are solid, so the grain does not show through. */
 .speel-variant-blue .wp-block-speelcz-title .speel-title__line {
+  color: var(--wp--preset--color--tint-01);
   background: var(--wp--preset--color--tint-07);
-  border-color: var(--wp--preset--color--neutral-03);
+  --speel-line-color: var(--wp--preset--color--neutral-03);
 }
 
 /* Neighbouring boxes share one line. */
-.wp-block-speelcz-title .speel-title__line + .speel-title__line { margin-top: -0.6px; }
+.wp-block-speelcz-title .speel-title__line + .speel-title__line { margin-top: calc(-1 * var(--speel-line-width)); }
 
-.wp-block-speelcz-title.speel-title--small .speel-title__heading { font-size: var(--wp--preset--font-size--h-3); }
-.wp-block-speelcz-title.speel-title--section .speel-title__heading { font-size: var(--wp--preset--font-size--h-1); font-weight: 500; }
+.wp-block-speelcz-title.speel-title--small .speel-title__heading { font-size: var(--wp--preset--font-size--h-3); line-height: 1.29; }
+.wp-block-speelcz-title.speel-title--section .speel-title__heading { font-size: var(--wp--preset--font-size--h-1); font-weight: 500; line-height: 1.25; }
 .wp-block-speelcz-title.speel-title--section .speel-title__line { padding: 8px 1em; }
 
 .wp-block-speelcz-title.speel-title--display .speel-title__heading {
@@ -58,14 +66,14 @@
   color: var(--wp--preset--color--tint-01);
   /* Figma "title gradient": radial, translucent so the grain stays visible. */
   background: radial-gradient(71.28% 88.84% at 51.96% 56.67%, rgb(0 51 102 / 60%) 0%, rgb(0 51 204 / 60%) 100%);
-  border-color: var(--wp--preset--color--tint-03);
+  --speel-line-color: var(--wp--preset--color--tint-03);
   box-shadow: var(--speel-elevation);
 }
 
 /* Specificity above the solid frame of the blue page. */
 .speel-variant-blue .wp-block-speelcz-title.speel-title--filled .speel-title__line {
   background: radial-gradient(71.28% 88.84% at 51.96% 56.67%, rgb(0 51 102 / 60%) 0%, rgb(0 51 204 / 60%) 100%);
-  border-color: var(--wp--preset--color--tint-03);
+  --speel-line-color: var(--wp--preset--color--tint-03);
 }
 
 /* Text beside the first line: the heading shares the columns of the wrapper. */
