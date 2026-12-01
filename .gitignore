@@ -13,6 +13,7 @@ vendor/
 dist/
 theme/speelcz/assets/dist/
 build/
+references/
 *.zip
 
 # OS / editor
