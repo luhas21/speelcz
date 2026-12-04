@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "speelcz/timeline",
+  "title": "SPEEL Časová osa",
+  "description": "Milníky na pravítku. Popis se ukáže po najetí nebo kliknutí na rok.",
+  "category": "speelcz",
+  "icon": "clock",
+  "textdomain": "speelcz",
+  "attributes": {
+    "items": {
+      "type": "array",
+      "items": { "type": "object" },
+      "default": [
+        { "year": "", "title": "", "text": "" }
+      ]
+    }
+  },
+  "supports": {
+    "anchor": true,
+    "html": false,
+    "spacing": { "margin": ["top", "bottom"] }
+  },
+  "editorScript": "speelcz-editor",
+  "style": "speelcz-tailwind",
+  "render": "file:./render.php"
+}
