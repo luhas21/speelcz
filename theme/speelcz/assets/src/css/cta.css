@@ -1,0 +1,158 @@
+/*
+ * speelcz/cta: a framed box with a title and a text, a button under it. The panel is dark blue on
+ * both page variants (as the footer). Sizes follow the "CTA block" in Figma.
+ */
+.wp-block-speelcz-cta {
+  --speel-cta-bg: var(--wp--preset--color--tint-07);
+  --speel-cta-line: var(--wp--preset--color--tint-04);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wp-block-speelcz-cta .speel-cta__box {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 64px;
+  align-self: stretch;
+  min-height: 123px;
+  padding: 24px 120px 24px 48px;
+  background: var(--speel-cta-bg);
+  border: 1px solid var(--speel-cta-line);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 17%);
+}
+
+.wp-block-speelcz-cta .speel-cta__title {
+  flex: 0 1 auto;
+  margin: 0;
+  color: var(--wp--preset--color--tint-02);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--h-1);
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.wp-block-speelcz-cta .speel-cta__text {
+  flex: 1 1 18rem;
+  max-width: 625px;
+  margin: 0;
+  color: var(--wp--preset--color--tint-03);
+  font-size: var(--wp--preset--font-size--large);
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+/* The button shares the bottom line of the box. */
+.wp-block-speelcz-cta .speel-cta__button {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  width: 400px;
+  min-width: 240px;
+  max-width: 100%;
+  height: 60px;
+  margin-top: -1px;
+  isolation: isolate;
+  color: var(--wp--preset--color--tint-02);
+  background: var(--speel-cta-bg);
+  border: 1px solid var(--speel-cta-line);
+  box-shadow: -1px 1px 1px rgb(0 0 0 / 50%);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+/*
+ * "Fill glow" from Figma: a blue light that slides in from the right edge over the whole button
+ * (above the label, so the text takes on its tint). The gradient sits in the right half of an
+ * image twice as wide as the button, and moving the image in brings the glow in without a clipping
+ * box, so the border can be drawn over it.
+ */
+.wp-block-speelcz-cta .speel-cta__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(274.78deg, rgb(0 51 204 / 25%) 18.06%, rgb(0 31 61 / 0%) 31.2%, transparent 100%) 0 0 / 200% 100% no-repeat;
+  transition: background-position 0.4s ease;
+  pointer-events: none;
+}
+
+.wp-block-speelcz-cta a.speel-cta__button:is(:hover, :focus-visible)::before { background-position: 100% 0; }
+
+/*
+ * On hover the right and the bottom edge of the border turn yellow together with the glow: from the
+ * right to the left, only along the glow, and it fades out at about 45 % of
+ * the width from the right, well before the glow ends. The top and the left edge do not change.
+ * The sweep is a registered custom property, so the mask edge can be animated.
+ */
+@property --speel-cta-sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -12%;
+}
+
+.wp-block-speelcz-cta .speel-cta__button::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px -1px 0;
+  z-index: 2;
+  /* Only the right and the bottom edge turn yellow; the top and the left one stay as they are.
+     A gradient border image paints just the edges that have a width, without masks. */
+  border: solid transparent;
+  border-width: 0 1px 1px 0;
+  border-image: linear-gradient(
+      270deg,
+      var(--speel-cta-yellow) 0%,
+      var(--speel-cta-yellow) min(var(--speel-cta-sweep), 22%),
+      transparent min(calc(var(--speel-cta-sweep) + 10%), 44%)
+    ) 1;
+  pointer-events: none;
+  --speel-cta-sweep: -12%;
+  /* Toned down: a muted gold, not the full brand yellow. */
+  --speel-cta-yellow: color-mix(in srgb, var(--wp--preset--color--primary-03) 72%, transparent);
+  transition: --speel-cta-sweep 0.4s ease;
+}
+
+.wp-block-speelcz-cta a.speel-cta__button:is(:hover, :focus-visible)::after { --speel-cta-sweep: 100%; }
+
+/*
+ * The arrow ">>" (the exact "Wrapper" shape exported from Figma) turns into "//" on hover, as in the footer: both shapes are layers of one mask
+ * and swap by size, which can be animated (a mask image swap cannot).
+ */
+.wp-block-speelcz-cta .speel-cta__arrow {
+  flex: none;
+  width: 24px;
+  height: 28px;
+  background: var(--wp--preset--color--primary-03);
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='28' viewBox='0 0 24 28' fill='black'%3E%3Cpath d='M24 14.1421L9.93247 0V2.47741L21.5346 14.1421L9.93247 25.5699V28L24 14.1421Z'/%3E%3Cpath d='M14.0675 14.1421L0 0V2.47741L11.6021 14.1421L0 25.5699L0 28L14.0675 14.1421Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M7 27 12 1M12 27 17 1'/%3E%3C/svg%3E");
+  mask-position: center, center;
+  mask-repeat: no-repeat, no-repeat;
+  mask-size: 100% 100%, 0% 0%;
+  transition: mask-size 0.3s ease;
+}
+
+.wp-block-speelcz-cta a.speel-cta__button:is(:hover, :focus-visible) .speel-cta__arrow { mask-size: 0% 0%, 100% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-block-speelcz-cta .speel-cta__button::before,
+  .wp-block-speelcz-cta .speel-cta__button::after,
+  .wp-block-speelcz-cta .speel-cta__arrow { transition: none; }
+}
+
+@media (max-width: 767.98px) {
+  .wp-block-speelcz-cta .speel-cta__box { padding: 24px; }
+  .wp-block-speelcz-cta .speel-cta__title { font-size: var(--wp--preset--font-size--h-3); }
+  .wp-block-speelcz-cta .speel-cta__button { width: 100%; gap: 32px; }
+}

@@ -7,7 +7,7 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 1. Návrh bloků v [docs/bloky.md](docs/bloky.md) je schválený.
 2. Vyzkoušet v editoru bloky _SPEEL Mřížka_ a _SPEEL Rámečkovaný nadpis_, potom další
-   bloky podle návrhu (další je výzva k akci) a stránky About Us a Kontakty.
+   bloky podle návrhu (další je časová osa) a stránky About Us a Kontakty.
 3. Vyzkoušet v editoru přepínač _Vzhled stránky → Barevná varianta_ a písma.
 
 ## Zadání
@@ -53,6 +53,9 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 - Karta (`blocks/card/`, `assets/src/css/card.css`): obrázek s pevným poměrem stran, titulek,
   podtitulek a libovolný počet řádků (e-mail a telefon se změní na odkaz), volitelný odkaz
   na celou kartu, zeslabující linka pod kartou; vzhled podle karty „Team“ ve Figmě.
+- Výzva k akci (`blocks/cta/`, `assets/src/css/cta.css`): tmavý rámeček s nadpisem a textem,
+  pod ním tlačítko 400 × 60 px se sdílenou linkou, volitelná šipka `>>`, odkaz a nové okno;
+  tlačítko se na webu zobrazí jen s popiskem i odkazem. Vzhled podle „CTA block“ ve Figmě.
 - Styl _Letadlo_ základního bloku Oddělovač (`assets/src/css/separator.css`).
 - Styl _Zvýrazněný citát_ základního bloku Odstavec (`assets/src/css/quote.css`).
 - Blok SPEEL Hero, dynamický (`blocks/hero/`), s barvami a zarovnáním.

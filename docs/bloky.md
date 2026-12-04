@@ -1,7 +1,7 @@
 # Návrh obecných bloků
 
 Podklad: stránky About Us a Kontakty ve Figmě. Stav: **schváleno**,
-hotová je mřížka s buňkou, rámečkovaný nadpis a karta.
+hotová je mřížka s buňkou, rámečkovaný nadpis, karta a výzva k akci.
 
 Zásada: uživatel si libovolný obsah skládá a vyplňuje sám v administraci. V kódu
 nejsou žádné texty ani kontakty. Kde stačí základní blok WordPressu, vlastní blok

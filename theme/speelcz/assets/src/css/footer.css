@@ -70,7 +70,7 @@
 .site-footer__column li { padding: 10px 0; }
 
 /*
- * Arrow with a double head after links, "//" on hover; contact links go without it. Both shapes are
+ * Arrow after links (the "arrow link" shape exported from Figma as it is), "//" on hover; contact links go without it. Both shapes are
  * layers of one mask and swap by size (the arrow shrinks while the slashes grow), which, unlike a
  * mask image swap, can be animated.
  */
@@ -78,12 +78,13 @@
   content: "";
   display: inline-block;
   width: 0.75rem;
-  height: 0.75rem;
+  /* A bit taller than wide: the slashes stretch to it, the arrow keeps its square shape. */
+  height: 0.9375rem;
   margin-left: 10px;
   background: var(--wp--preset--color--primary-03);
   mask-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black'%3E%3Cpath d='M.5 11.5 9.5 2.5M3.5 2.5h6v6M5 .5h6.5v7'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black'%3E%3Cpath d='M1 11.5 5 .5M6.5 11.5 10.5.5'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='black'%3E%3Cpath d='M4.39248 -0.000196646L11.4817 -0.000192317L11.4817 6.92343L10.9493 6.39084L10.916 0.529821L5.04784 0.529816L4.39248 -0.000196646Z'/%3E%3Cpath d='M2.76469 1.59192L9.85394 1.59193L9.85395 8.51556L9.32149 7.98297L9.28821 2.12194L3.42005 2.12193L2.76469 1.59192Z'/%3E%3Cpath d='M8.39728 2.74588L8.73317 3.08177L0.335912 11.479L2.17245e-05 11.1431L8.39728 2.74588Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' preserveAspectRatio='none' fill='none' stroke='black' stroke-width='0.55'%3E%3Cpath d='M2.2 11.5 6.2.5M5.4 11.5 9.4.5'/%3E%3C/svg%3E");
   mask-position: center, center;
   mask-repeat: no-repeat, no-repeat;
   mask-size: 100% 100%, 0% 0%;
