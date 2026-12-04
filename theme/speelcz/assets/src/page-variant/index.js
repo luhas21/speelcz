@@ -40,6 +40,7 @@ function PageVariantPanel() {
   return (
     <PluginDocumentSettingPanel name="speelcz-variant" title={__('Vzhled stránky', 'speelcz')}>
       <SelectControl
+        __nextHasNoMarginBottom
         label={__('Barevná varianta', 'speelcz')}
         value={variant}
         options={[
@@ -48,12 +49,15 @@ function PageVariantPanel() {
         ]}
         onChange={(value) => editPost({ meta: { speelcz_variant: value } })}
       />
-      <ToggleControl
-        label={__('Skrýt název stránky', 'speelcz')}
-        help={__('Použijte, když má stránka vlastní nadpis v obsahu.', 'speelcz')}
-        checked={Boolean(meta?.speelcz_hide_title)}
-        onChange={(value) => editPost({ meta: { speelcz_hide_title: value } })}
-      />
+      <div style={{ marginTop: 24 }}>
+        <ToggleControl
+          __nextHasNoMarginBottom
+          label={__('Skrýt název stránky', 'speelcz')}
+          help={__('Použijte, když má stránka vlastní nadpis v obsahu.', 'speelcz')}
+          checked={Boolean(meta?.speelcz_hide_title)}
+          onChange={(value) => editPost({ meta: { speelcz_hide_title: value } })}
+        />
+      </div>
     </PluginDocumentSettingPanel>
   );
 }
