@@ -8,8 +8,12 @@ const RATIOS = { '12/11': '12 / 11', '1/1': '1 / 1', '4/3': '4 / 3', '3/4': '3 /
 
 registerBlockType(metadata, {
   edit: function Edit({ attributes, setAttributes, isSelected }) {
-    const { imageId, imageUrl, imageAlt, ratio, title, subtitle, lines, url } = attributes;
-    const blockProps = useBlockProps({ style: { '--speel-card-ratio': RATIOS[ratio] ?? RATIOS['12/11'] } });
+    const { imageId, imageUrl, imageAlt, ratio, title, subtitle, lines, url, radius } = attributes;
+    const radiusPx = Math.min(64, Math.max(0, Number(radius) || 0));
+    const blockProps = useBlockProps({
+      className: radiusPx > 0 ? 'is-rounded' : '',
+      style: { '--speel-card-ratio': RATIOS[ratio] ?? RATIOS['12/11'], ...(radiusPx > 0 ? { '--speel-card-radius': `${radiusPx}px` } : {}) },
+    });
     const setLine = (index, value) => setAttributes({ lines: lines.map((line, i) => (i === index ? value : line)) });
 
     return (
@@ -26,6 +30,15 @@ registerBlockType(metadata, {
                 { label: __('Na výšku (3 : 4)', 'speelcz'), value: '3/4' },
               ]}
               onChange={(value) => setAttributes({ ratio: value })}
+            />
+            <TextControl
+              label={__('Zaoblení obrázku (px)', 'speelcz')}
+              help={__('Prázdné nebo 0 = bez zaoblení. Zaoblený obrázek má i jemný rámeček.', 'speelcz')}
+              type="number"
+              min={0}
+              max={64}
+              value={radius > 0 ? radius : ''}
+              onChange={(value) => setAttributes({ radius: Math.min(64, Math.max(0, parseInt(value, 10) || 0)) })}
             />
             <TextControl
               label={__('Alternativní text obrázku', 'speelcz')}

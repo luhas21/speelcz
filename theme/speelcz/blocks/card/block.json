@@ -15,7 +15,8 @@
     "title": { "type": "string", "default": "" },
     "subtitle": { "type": "string", "default": "" },
     "lines": { "type": "array", "items": { "type": "string" }, "default": [] },
-    "url": { "type": "string", "default": "" }
+    "url": { "type": "string", "default": "" },
+    "radius": { "type": "number", "default": 0 }
   },
   "supports": {
     "anchor": true,

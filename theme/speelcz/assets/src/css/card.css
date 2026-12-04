@@ -31,8 +31,12 @@
   position: relative;
   aspect-ratio: var(--speel-card-ratio, 12 / 11);
   overflow: hidden;
+}
+
+/* Optional radius (block setting) with the faint frame of the first Figma card. */
+.wp-block-speelcz-card.is-rounded .speel-card__image {
   border: 1px solid color-mix(in srgb, var(--speel-color-text) 10%, transparent);
-  border-radius: 10px;
+  border-radius: var(--speel-card-radius, 10px);
 }
 
 .wp-block-speelcz-card .speel-card__image img {
