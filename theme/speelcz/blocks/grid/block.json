@@ -8,7 +8,8 @@
   "icon": "grid-view",
   "textdomain": "speelcz",
   "attributes": {
-    "variant": { "type": "string", "enum": ["lines", "gap"], "default": "lines" }
+    "variant": { "type": "string", "enum": ["lines", "gap"], "default": "lines" },
+    "gap": { "type": "number", "default": 40 }
   },
   "supports": {
     "anchor": true,
