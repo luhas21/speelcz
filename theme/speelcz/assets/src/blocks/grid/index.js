@@ -1,6 +1,6 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { InnerBlocks, InspectorControls, useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
-import { PanelBody, SelectControl } from '@wordpress/components';
+import { PanelBody, RangeControl, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import metadata from '../../../../blocks/grid/block.json';
 
@@ -9,7 +9,11 @@ const template = [['speelcz/grid-item'], ['speelcz/grid-item'], ['speelcz/grid-i
 
 registerBlockType(metadata, {
   edit: function Edit({ attributes, setAttributes }) {
-    const blockProps = useBlockProps({ className: `speel-grid--${attributes.variant}` });
+    const gap = Math.min(120, Math.max(0, Number(attributes.gap) || 0));
+    const blockProps = useBlockProps({
+      className: `speel-grid--${attributes.variant}`,
+      style: attributes.variant === 'gap' ? { '--speel-grid-gap': `${gap}px` } : undefined,
+    });
     const innerBlocksProps = useInnerBlocksProps(blockProps, {
       allowedBlocks,
       template,
@@ -25,10 +29,21 @@ registerBlockType(metadata, {
               value={attributes.variant}
               options={[
                 { label: __('Bez mezer s linkami', 'speelcz'), value: 'lines' },
-                { label: __('S mezerou 40 px', 'speelcz'), value: 'gap' },
+                { label: __('S mezerou', 'speelcz'), value: 'gap' },
               ]}
               onChange={(variant) => setAttributes({ variant })}
             />
+            {attributes.variant === 'gap' && (
+              <RangeControl
+                label={__('Mezera mezi buňkami (px)', 'speelcz')}
+                help={__('Návrh karet týmu používá 24 px.', 'speelcz')}
+                value={gap}
+                min={0}
+                max={120}
+                step={4}
+                onChange={(value) => setAttributes({ gap: value ?? 40 })}
+              />
+            )}
           </PanelBody>
         </InspectorControls>
         <div {...innerBlocksProps} />

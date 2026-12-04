@@ -6,7 +6,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.wp-block-speelcz-grid.speel-grid--gap { gap: 40px; }
+.wp-block-speelcz-grid.speel-grid--gap { gap: var(--speel-grid-gap, 40px); }
 
 /* The 1px gap is filled by the cell outlines, so empty places stay without lines. */
 .wp-block-speelcz-grid.speel-grid--lines { gap: 1px; padding: 1px; }
