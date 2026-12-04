@@ -126,6 +126,20 @@
     gap: var(--speel-year-gap);
   }
 
+  /*
+   * The empty space under the milestone, where the description appears, belongs to the milestone
+   * too: pointing at it opens the milestone, as in Figma. It is a part of the item, so it does not
+   * reach the neighbouring columns, and the open item moves it down with its growing line.
+   */
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__item:has(> .speel-timeline__desc)::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 12rem;
+  }
+
   .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__desc {
     position: absolute;
     top: calc(100% + 44px);
