@@ -83,6 +83,8 @@
   content: "//" / "";
   margin-right: 0.5rem;
   color: var(--wp--preset--color--neutral-04);
+  /* Part of the item, but the pointer over it must not open the item's submenu or panel. */
+  pointer-events: none;
 }
 
 /* The "+" has its own slot so the label does not move when it appears. */
