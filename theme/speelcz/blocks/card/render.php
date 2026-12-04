@@ -49,7 +49,12 @@ if ($image === '' && $title === '' && $subtitle === '' && $lines === []) {
 	return;
 }
 
-$wrapper = get_block_wrapper_attributes(['style' => '--speel-card-ratio:' . $ratio]);
+$radius = min(64, max(0, (int) $attributes['radius']));
+
+$wrapper = get_block_wrapper_attributes([
+	'class' => $radius > 0 ? 'is-rounded' : '',
+	'style' => '--speel-card-ratio:' . $ratio . ($radius > 0 ? ';--speel-card-radius:' . $radius . 'px' : ''),
+]);
 ?>
 <div <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by core. ?>>
 	<?php if ($image !== '') : ?>

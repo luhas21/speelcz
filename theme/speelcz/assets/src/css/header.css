@@ -77,6 +77,7 @@
 
 .site-menu li { position: relative; display: flex; align-items: center; }
 .site-menu a { padding: 0.75rem 0 0.75rem var(--speel-menu-pad); }
+.site-menu :is(a, button) { transition: color 0.2s ease; }
 
 .site-menu .has-separator::before {
   content: "//" / "";
@@ -170,6 +171,16 @@
     background: var(--speel-header-panel);
   }
 
+  /*
+   * Opening is gradual, as in the prototype: the panel fades in and the submenu unrolls from the top
+   * down while its contrast rises from zero. Closing is immediate. No fill mode, so the clip does
+   * not outlive the animation and cut off what reaches outside the box.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .site-menu > li:is(:hover, :focus-within, .is-open)::after { animation: speel-menu-fade 0.2s ease-out; }
+    .site-menu li:is(:hover, :focus-within, .is-open) > .sub-menu { animation: speel-menu-unroll 0.28s ease-out; }
+  }
+
   /* Before a separator the panel is narrower, so it does not cover the "//". */
   .site-menu > li:has(+ .has-separator)::after { right: -4px; }
   .site-menu > li:has(+ .has-separator) > .sub-menu { min-width: calc(100% + 12px); }
@@ -189,6 +200,16 @@
   .site-menu .sub-menu a { padding: 21px 12px 21px 16px; }
 }
 
+@keyframes speel-menu-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes speel-menu-unroll {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
 .site-header .site-languages {
   display: flex;
   flex: none;
@@ -206,6 +227,22 @@
   font-weight: 300;
   line-height: 1rem;
   text-align: center;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Hover and keyboard focus: the text and the frame of the button under the pointer get lighter. */
+.site-languages a:is(:hover, :focus-visible) {
+  color: var(--speel-header-active);
+  border-color: color-mix(in srgb, var(--speel-header-active) 70%, transparent);
+}
+
+/* The active language keeps its text colour (the light header has no dark fill behind it). */
+.site-languages a[aria-current]:is(:hover, :focus-visible) {
+  border-color: var(--wp--preset--color--sapphire-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-languages a { transition: none; }
 }
 
 .site-languages a[aria-current] {
