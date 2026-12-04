@@ -4,7 +4,7 @@
   "name": "speelcz/title",
   "title": "SPEEL Rámečkovaný nadpis",
   "description": "Nadpis, jehož každý řádek je v samostatném odsazeném rámečku.",
-  "category": "design",
+  "category": "speelcz",
   "icon": "heading",
   "textdomain": "speelcz",
   "attributes": {

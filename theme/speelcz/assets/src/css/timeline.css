@@ -1,0 +1,176 @@
+/*
+ * speelcz/timeline: years above a ruler with a taller tick at every milestone. A description opens
+ * under the milestone on hover, focus or click. Without JavaScript, and on narrow screens, all
+ * descriptions are shown below their years. Sizes follow "frame_timeline" in Figma.
+ */
+.wp-block-speelcz-timeline {
+  --speel-timeline-year: var(--wp--preset--color--primary-02);
+  --speel-timeline-tick: var(--wp--preset--color--neutral-04);
+  --speel-timeline-ruler: var(--wp--preset--color--neutral-03);
+  --speel-timeline-title: var(--speel-color-text);
+  --speel-timeline-text: var(--speel-color-muted);
+}
+
+.speel-variant-blue .wp-block-speelcz-timeline {
+  --speel-timeline-year: var(--wp--preset--color--primary-03);
+  --speel-timeline-title: var(--wp--preset--color--white);
+  --speel-timeline-text: rgb(255 255 255 / 60%);
+}
+
+.wp-block-speelcz-timeline .speel-timeline__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wp-block-speelcz-timeline .speel-timeline__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.wp-block-speelcz-timeline .speel-timeline__year {
+  margin: 0;
+  padding: 0;
+  color: var(--speel-timeline-year);
+  background: none;
+  border: 0;
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--x-large);
+  font-weight: 400;
+  letter-spacing: -0.08px;
+  line-height: 1.273;
+  text-align: center;
+}
+
+.wp-block-speelcz-timeline button.speel-timeline__year { cursor: pointer; }
+.wp-block-speelcz-timeline button.speel-timeline__year:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+.wp-block-speelcz-timeline .speel-timeline__tick {
+  display: block;
+  width: 2px;
+  height: 32px;
+  background: var(--speel-timeline-tick);
+  border-radius: 14px;
+}
+
+.wp-block-speelcz-timeline .speel-timeline__desc { max-width: 28rem; }
+
+.wp-block-speelcz-timeline .speel-timeline__desc p {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--medium);
+  line-height: 1.5;
+}
+
+.wp-block-speelcz-timeline .speel-timeline__title { color: var(--speel-timeline-title); }
+.wp-block-speelcz-timeline .speel-timeline__desc .speel-timeline__text { margin-top: 12px; color: var(--speel-timeline-text); }
+
+/* Desktop with JavaScript: items in one row over a ruler, descriptions open under the ticks. */
+@media (min-width: 768px) {
+  .js .wp-block-speelcz-timeline:not(.is-editing) {
+    /* Measured in Figma: the year is 19 px high, 20 px above the 32 px tick, the ruler is 996 px wide
+       (1200 px minus 102 px on each side) with 1 px ticks every 10.5 px, 14 px high. */
+    --speel-year-height: 19px;
+    --speel-year-gap: 20px;
+    --speel-tick-open: 80px;
+    --speel-tick-up: 12px;
+    /* One ruler slot (about 10.5 px at 996 px): a whole number of slots per milestone and 2 at each end. */
+    --speel-slot: calc(100% / (var(--speel-timeline-slots, 18) * var(--speel-timeline-count) + 4));
+    padding: 64px clamp(24px, 8.5%, 102px) 0;
+  }
+
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__list {
+    flex-direction: row;
+    gap: 0;
+    min-height: 20rem;
+    padding-inline: calc(2 * var(--speel-slot));
+  }
+
+  /*
+   * The ruler: 1 px ticks, 14 px high, one slot apart. Every milestone owns a whole number of slots (an even number, 18 for five milestones), so its tick
+   * (2 px wide, 32 px high) always lands exactly on a slot and replaces the small tick there, as in
+   * Figma. The ticks fade out towards both ends (opacity 25 / 50 / 75 / 100 %).
+   */
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__list::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--speel-year-height) + var(--speel-year-gap) + 9px) 0 auto;
+    height: 14px;
+    /* A repeating gradient, not a tiled background: the browser rounds the size of a tile to whole
+       pixels, which moves the small ticks away from the milestone ticks along the ruler. */
+    background: repeating-linear-gradient(90deg,
+      var(--speel-timeline-ruler) 0 0.5px,
+      transparent 0.5px calc(var(--speel-slot) - 0.5px),
+      var(--speel-timeline-ruler) calc(var(--speel-slot) - 0.5px) var(--speel-slot));
+    mask-image: linear-gradient(90deg,
+      rgb(0 0 0 / 25%) 0 4.22%, rgb(0 0 0 / 50%) 4.22% 8.45%, rgb(0 0 0 / 75%) 8.45% 11.6%,
+      #000 11.6% 88.4%,
+      rgb(0 0 0 / 75%) 88.4% 91.55%, rgb(0 0 0 / 50%) 91.55% 95.78%, rgb(0 0 0 / 25%) 95.78% 100%);
+    pointer-events: none;
+  }
+
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__year { line-height: var(--speel-year-height); }
+
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__item {
+    position: relative;
+    flex: 1 1 0;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--speel-year-gap);
+  }
+
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__desc {
+    position: absolute;
+    top: calc(100% + 44px);
+    left: 50%;
+    z-index: 1;
+    /* As wide as 15 rem, but never so wide that a centred first or last description would leave the block. */
+    width: min(15rem, calc(100% + 48px));
+    max-width: none;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+  }
+
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__item:is(:hover, :focus-within, .is-open) .speel-timeline__desc {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+
+  /*
+   * The open milestone: the year lifts a little, the line under it turns yellow and grows both up
+   * (12 px) and down (36 px, as in Figma), and the description appears well under it, centred on the year, the line and itself.
+   */
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__year { transition: transform 0.3s ease; }
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__tick { transition: height 0.3s ease, margin-top 0.3s ease, background 0.3s ease; }
+
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__item:is(:hover, :focus-within, .is-open) .speel-timeline__year { transform: translateY(-6px); }
+  .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__item:is(:hover, :focus-within, .is-open) .speel-timeline__tick {
+    height: var(--speel-tick-open);
+    margin-top: calc(-1 * var(--speel-tick-up));
+    background: var(--speel-timeline-year);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-block-speelcz-timeline .speel-timeline__desc,
+  .wp-block-speelcz-timeline .speel-timeline__tick,
+  .wp-block-speelcz-timeline .speel-timeline__year { transition: none !important; }
+}
+
+/* Editor: every milestone is open so it can be edited; the padding keeps the fields off the window edge. */
+.wp-block-speelcz-timeline.is-editing { padding: 8px 24px; }
+.wp-block-speelcz-timeline.is-editing .speel-timeline__list { flex-flow: row wrap; gap: 32px 40px; }
+.wp-block-speelcz-timeline.is-editing .speel-timeline__item { flex: 1 1 14rem; }
+.wp-block-speelcz-timeline.is-editing .speel-timeline__buttons { display: flex; gap: 8px; margin-top: 12px; }

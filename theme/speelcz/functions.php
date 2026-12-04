@@ -76,11 +76,22 @@ function speelcz_enqueue_variant_panel(): void {
 add_action('enqueue_block_editor_assets', 'speelcz_enqueue_variant_panel');
 
 function speelcz_register_blocks(): void {
-	foreach (['hero', 'grid', 'grid-item', 'title', 'card', 'cta'] as $block) {
+	foreach (['hero', 'grid', 'grid-item', 'title', 'card', 'cta', 'timeline', 'divider'] as $block) {
 		register_block_type(get_template_directory() . '/blocks/' . $block);
 	}
 }
 add_action('init', 'speelcz_register_blocks');
+
+/**
+ * Own group of blocks at the top of the inserter, above the core groups.
+ *
+ * @param array<int, array<string, mixed>> $categories Block categories.
+ * @return array<int, array<string, mixed>>
+ */
+function speelcz_block_categories(array $categories): array {
+	return array_merge([['slug' => 'speelcz', 'title' => __('SPEEL', 'speelcz')]], $categories);
+}
+add_filter('block_categories_all', 'speelcz_block_categories');
 
 function speelcz_register_block_styles(): void {
 	register_block_style('core/separator', ['name' => 'speel-plane', 'label' => __('Letadlo', 'speelcz')]);

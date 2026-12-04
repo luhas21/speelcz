@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "speelcz/divider",
+  "title": "SPEEL Oddělovač",
+  "description": "Oddělovač sekcí s letadlem a stopami za ním.",
+  "category": "speelcz",
+  "icon": "minus",
+  "textdomain": "speelcz",
+  "keywords": ["oddělovač", "letadlo", "separator", "plane"],
+  "supports": {
+    "anchor": true,
+    "html": false,
+    "spacing": { "margin": ["top", "bottom"] }
+  },
+  "editorScript": "speelcz-editor",
+  "style": "speelcz-tailwind",
+  "render": "file:./render.php"
+}

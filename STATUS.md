@@ -7,7 +7,7 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 1. Návrh bloků v [docs/bloky.md](docs/bloky.md) je schválený.
 2. Vyzkoušet v editoru bloky _SPEEL Mřížka_ a _SPEEL Rámečkovaný nadpis_, potom další
-   bloky podle návrhu (další je časová osa) a stránky About Us a Kontakty.
+   bloky podle návrhu (další jsou předlohy) a stránky About Us a Kontakty.
 3. Vyzkoušet v editoru přepínač _Vzhled stránky → Barevná varianta_ a písma.
 
 ## Zadání
@@ -56,7 +56,15 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 - Výzva k akci (`blocks/cta/`, `assets/src/css/cta.css`): tmavý rámeček s nadpisem a textem,
   pod ním tlačítko 400 × 60 px se sdílenou linkou, volitelná šipka `>>`, odkaz a nové okno;
   tlačítko se na webu zobrazí jen s popiskem i odkazem. Vzhled podle „CTA block“ ve Figmě.
-- Styl _Letadlo_ základního bloku Oddělovač (`assets/src/css/separator.css`).
+- Časová osa (`blocks/timeline/`, `assets/src/css/timeline.css`, `assets/src/js/timeline.js`):
+  libovolný počet milníků (rok, titulek, popis) nad pravítkem s vyššími značkami; popis se
+  ukáže při najetí, zaostření nebo kliknutí, bez JavaScriptu a na mobilu jsou všechny popisy
+  pod roky. Vzhled podle „frame_timeline“ ve Figmě.
+- Všechny SPEEL bloky jsou ve vlastní skupině _SPEEL_ úplně nahoře ve výběru bloků
+  (`speelcz_block_categories()` ve `functions.php`, `category: speelcz` v `block.json`).
+- Blok _SPEEL Oddělovač_ (`blocks/divider/`): letadlo se stopami jako samostatný blok, aby šel
+  najít ve výběru; používá stejný vzhled jako styl níže.
+- Styl _Letadlo_ základního bloku Oddělovač (`assets/src/css/separator.css`): letadlo a stopy jsou SVG přímo z Figmy, průhlednost 20 %.
 - Styl _Zvýrazněný citát_ základního bloku Odstavec (`assets/src/css/quote.css`).
 - Blok SPEEL Hero, dynamický (`blocks/hero/`), s barvami a zarovnáním.
 - Tailwind CSS 4 bez preflight, oddělený build JavaScriptu a CSS, BrowserSync.

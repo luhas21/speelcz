@@ -4,7 +4,7 @@
   "name": "speelcz/cta",
   "title": "SPEEL Výzva k akci",
   "description": "Rámeček s nadpisem a textem a pod ním tlačítko, například „Get in touch“.",
-  "category": "design",
+  "category": "speelcz",
   "icon": "megaphone",
   "textdomain": "speelcz",
   "attributes": {

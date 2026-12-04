@@ -1,16 +1,22 @@
 /*
- * "Airplane" style of the core separator: a fading trail followed by a plane.
+ * "Airplane" style of the core separator: condensation lines fading out behind a plane. Both shapes
+ * are the SVGs exported from Figma ("Divider - horizontal speel"): a 1200 x 160 px frame at 20 %
+ * opacity with 40 / 20 / 80 px padding; the trail is 863 px long, the plane 26 x 21 px and its
+ * centre is 903 px from the left edge of the 1160 px wide inner frame.
  */
 hr.wp-block-separator.is-style-speel-plane {
+  box-sizing: border-box;
   width: 100%;
   max-width: none;
   height: 160px;
   margin-inline: auto;
+  padding: 40px 20px 80px;
   border: 0;
-  opacity: 1;
-  background: var(--speel-color-link);
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='.5'/%3E%3Cstop offset='1' stop-opacity='.1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 16 560 6 800 1V2L560 8 0 20ZM450 10 800 5V6L450 11Z'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M0 7h2v3h6V0h3l2 10h8l5 1-5 1h-8l-2 10H8V12H2v3H0Z'/%3E%3C/svg%3E");
-  mask-position: 15% 50%, 80% calc(50% - 11px);
-  mask-size: 66% 20px, 26px 22px;
+  opacity: 0.2;
+  background: var(--speel-color-text);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='863' height='21' viewBox='0 0 863 21'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='-7.31615' y1='17.0565' x2='338.189' y2='13.3244' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='black' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='black'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath opacity='0.5' fill-opacity='0.6' fill='url%28%23g%29' d='M1.11305 20.8667L3.29539e-06 12.8849L862.249 4.63444e-05L446.015 9.26342L862.319 3.99474L1.11305 20.8667Z'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='21' viewBox='0 0 26 21'%3E%3Cpath fill='black' d='M15.6269 19.496C15.6119 19.281 15.0335 19.1479 14.8518 19.1606L12.891 19.3647L13.3224 11.5195C13.3224 11.5195 18.5539 11.0441 20.9208 10.7721C23.2877 10.5001 25.3342 9.21576 25.3342 9.21576C25.3342 9.21576 23.129 8.23179 20.7473 8.29183C18.3656 8.35186 13.1275 8.73336 13.1275 8.73336L11.4074 0.846883L13.3778 0.779099C13.5625 0.766181 14.1135 0.551144 14.0985 0.336126C14.0834 0.121107 13.5051 -0.0119127 13.3233 0.000793367L8.69502 0.485729L8.61325 0.491447L8.59508 0.492718L8.62663 0.943953L8.93011 0.931862L8.00923 8.8265L3.01082 9.45905L1.86329 6.62691C1.76761 6.39014 1.53207 6.24228 1.27768 6.26007L0.281331 6.32974L-1.02801e-05 10.9234L0.851788 15.5322L1.84814 15.4625C2.10253 15.4447 2.31802 15.2623 2.37678 15.0147L3.26796 12.0917L8.12544 11.9681L10.4322 19.6279L10.13 19.6582L10.1614 20.1064L10.1826 20.1049L10.183 20.111L10.2617 20.1055L14.9123 19.9385C15.097 19.9256 15.6482 19.7136 15.6332 19.4986L15.6269 19.496ZM14.0037 10.9484C13.6433 10.9736 13.3281 10.7309 13.305 10.4008L13.2599 9.75576C13.2379 9.4408 13.5043 9.16045 13.8556 9.13589L15.9846 8.98701L16.1115 10.801L14.0037 10.9484ZM16.4082 10.7803L16.2814 8.96626L18.4195 8.81675C18.7718 8.93819 19.027 9.23684 19.0523 9.59722L19.0601 9.70927C19.0897 10.1333 18.785 10.5197 18.3495 10.6445L16.4082 10.7803ZM18.7704 10.6151C19.1619 10.469 19.4287 10.1065 19.4008 9.70675L19.3929 9.5947C19.3664 9.21615 19.0831 8.90729 18.7041 8.79685L19.3734 8.75004C19.9246 8.7115 20.6164 9.07396 20.6513 9.57365C20.6687 9.82198 20.518 10.0608 20.2965 10.2436C20.0747 10.4235 19.7789 10.5446 19.5003 10.5641L18.7704 10.6151Z'/%3E%3C/svg%3E");
+  mask-origin: content-box;
+  mask-position: 0 18.7px, 78.48% 10px;
+  mask-size: 74.4% auto, 26px 21px;
   mask-repeat: no-repeat;
 }
