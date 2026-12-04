@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "speelcz/cta",
+  "title": "SPEEL Výzva k akci",
+  "description": "Rámeček s nadpisem a textem a pod ním tlačítko, například „Get in touch“.",
+  "category": "design",
+  "icon": "megaphone",
+  "textdomain": "speelcz",
+  "attributes": {
+    "title": { "type": "string", "default": "" },
+    "text": { "type": "string", "default": "" },
+    "level": { "type": "number", "enum": [2, 3, 4], "default": 2 },
+    "buttonLabel": { "type": "string", "default": "" },
+    "buttonUrl": { "type": "string", "default": "" },
+    "newTab": { "type": "boolean", "default": false },
+    "arrow": { "type": "boolean", "default": true }
+  },
+  "supports": {
+    "anchor": true,
+    "html": false,
+    "spacing": { "margin": ["top", "bottom"] }
+  },
+  "editorScript": "speelcz-editor",
+  "style": "speelcz-tailwind",
+  "render": "file:./render.php"
+}

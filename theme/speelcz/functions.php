@@ -76,7 +76,7 @@ function speelcz_enqueue_variant_panel(): void {
 add_action('enqueue_block_editor_assets', 'speelcz_enqueue_variant_panel');
 
 function speelcz_register_blocks(): void {
-	foreach (['hero', 'grid', 'grid-item', 'title', 'card'] as $block) {
+	foreach (['hero', 'grid', 'grid-item', 'title', 'card', 'cta'] as $block) {
 		register_block_type(get_template_directory() . '/blocks/' . $block);
 	}
 }
