@@ -18,6 +18,15 @@
   border-radius: 10px;
 }
 
+/*
+ * Figma blends the white line with "overlay" over the page. On the dark blue that gives a
+ * saturated blue glow, not white; on the light page white would vanish, so it keeps the text colour.
+ */
+.speel-variant-blue .wp-block-speelcz-card::after {
+  --speel-card-line: #fff;
+  mix-blend-mode: overlay;
+}
+
 .wp-block-speelcz-card .speel-card__image {
   position: relative;
   aspect-ratio: var(--speel-card-ratio, 12 / 11);
@@ -65,7 +74,7 @@
 }
 
 .wp-block-speelcz-card .speel-card__line { font-size: 1rem; line-height: 1.5; }
-.wp-block-speelcz-card .speel-card__line a { position: relative; z-index: 1; color: inherit; }
+.wp-block-speelcz-card .speel-card__line a { position: relative; z-index: 1; color: inherit; text-decoration: none; }
 .wp-block-speelcz-card .speel-card__line a:hover { text-decoration: underline; }
 
 .speel-variant-blue .wp-block-speelcz-card .speel-card__title { color: var(--wp--preset--color--tint-02); }
