@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "speelcz/card",
+  "title": "SPEEL Karta",
+  "description": "Obrázek s titulkem, podtitulkem a libovolným počtem řádků, například člověk z týmu s kontakty.",
+  "category": "design",
+  "icon": "id",
+  "textdomain": "speelcz",
+  "attributes": {
+    "imageId": { "type": "number", "default": 0 },
+    "imageUrl": { "type": "string", "default": "" },
+    "imageAlt": { "type": "string", "default": "" },
+    "ratio": { "type": "string", "enum": ["12/11", "1/1", "4/3", "3/4"], "default": "12/11" },
+    "title": { "type": "string", "default": "" },
+    "subtitle": { "type": "string", "default": "" },
+    "lines": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "url": { "type": "string", "default": "" }
+  },
+  "supports": {
+    "anchor": true,
+    "html": false,
+    "reusable": false,
+    "spacing": { "margin": ["top", "bottom"] }
+  },
+  "editorScript": "speelcz-editor",
+  "style": "speelcz-tailwind",
+  "render": "file:./render.php"
+}

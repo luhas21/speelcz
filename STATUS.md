@@ -7,7 +7,7 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
 
 1. Návrh bloků v [docs/bloky.md](docs/bloky.md) je schválený.
 2. Vyzkoušet v editoru bloky _SPEEL Mřížka_ a _SPEEL Rámečkovaný nadpis_, potom další
-   bloky podle návrhu (další je karta) a stránky About Us a Kontakty.
+   bloky podle návrhu (další je výzva k akci) a stránky About Us a Kontakty.
 3. Vyzkoušet v editoru přepínač _Vzhled stránky → Barevná varianta_ a písma.
 
 ## Zadání
@@ -50,6 +50,9 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
   (`tailwind.css`, dlaždice `assets/images/paper-grain.png` vyříznutá z bitmapy
   „Rectangle 1203“, průhlednost 50 % a rozostření 0,5 px zapečené do obrázku), nadpisy s radiálním gradientem, linkou 0,6 px
   a stínem Elevation 01, plné rámečky na modré stránce (`title.css`).
+- Karta (`blocks/card/`, `assets/src/css/card.css`): obrázek s pevným poměrem stran, titulek,
+  podtitulek a libovolný počet řádků (e-mail a telefon se změní na odkaz), volitelný odkaz
+  na celou kartu, zeslabující linka pod kartou; vzhled podle karty „Team“ ve Figmě.
 - Styl _Letadlo_ základního bloku Oddělovač (`assets/src/css/separator.css`).
 - Styl _Zvýrazněný citát_ základního bloku Odstavec (`assets/src/css/quote.css`).
 - Blok SPEEL Hero, dynamický (`blocks/hero/`), s barvami a zarovnáním.
