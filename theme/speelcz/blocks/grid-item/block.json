@@ -4,7 +4,7 @@
   "name": "speelcz/grid-item",
   "title": "SPEEL Buňka",
   "description": "Jedna buňka mřížky. Přijme jakýkoli blok.",
-  "category": "design",
+  "category": "speelcz",
   "icon": "screenoptions",
   "textdomain": "speelcz",
   "parent": ["speelcz/grid"],

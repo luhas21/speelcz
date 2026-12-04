@@ -1,7 +1,7 @@
 # Návrh obecných bloků
 
 Podklad: stránky About Us a Kontakty ve Figmě. Stav: **schváleno**,
-hotová je mřížka s buňkou, rámečkovaný nadpis, karta a výzva k akci.
+hotová je mřížka s buňkou, rámečkovaný nadpis, karta, výzva k akci a časová osa.
 
 Zásada: uživatel si libovolný obsah skládá a vyplňuje sám v administraci. V kódu
 nejsou žádné texty ani kontakty. Kde stačí základní blok WordPressu, vlastní blok
@@ -27,7 +27,7 @@ mřížky vychází ze sekce „Build the perfect tools“ na raycast.com.
 | Nadpisy, odstavce, seznamy, odkazy | základní bloky |
 | Mapa na Kontaktech | blok Obrázek v buňce mřížky |
 | Modrý zvýrazněný text kurzívou | styl bloku Odstavec |
-| Oddělovač s letadlem | styl bloku Oddělovač |
+| Oddělovač s letadlem | blok SPEEL Oddělovač (a styl _Letadlo_ bloku Oddělovač) |
 | Odsazení a pozadí sekcí | blok Skupina |
 | Pozadí stránky | barevná varianta stránky (hotovo) |
 
@@ -36,8 +36,8 @@ Uživatel je vloží jedním kliknutím a jen přepíše obsah.
 
 ## K rozhodnutí
 
-1. **Časová osa:** v návrhu jsou vidět jen roky. Návrh: popis se ukáže po
-   kliknutí na rok, na mobilu jsou milníky pod sebou i s popisem.
+1. ~~**Časová osa:**~~ vyřešeno: popis se ukáže při najetí, zaostření nebo kliknutí na rok;
+   bez JavaScriptu a na mobilu jsou milníky pod sebou i s popisem.
 2. **SPEEL Hero:** návrh ho nepoužívá a nahradí ho rámečkovaný nadpis. Návrh:
    odstranit, pokud není vložený na žádné stránce.
 3. **Mapa:** návrh počítá s obrázkem. Interaktivní mapa by znamenala řešit

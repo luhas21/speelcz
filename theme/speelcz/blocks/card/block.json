@@ -4,7 +4,7 @@
   "name": "speelcz/card",
   "title": "SPEEL Karta",
   "description": "Obrázek s titulkem, podtitulkem a libovolným počtem řádků, například člověk z týmu s kontakty.",
-  "category": "design",
+  "category": "speelcz",
   "icon": "id",
   "textdomain": "speelcz",
   "attributes": {

@@ -4,7 +4,7 @@
   "name": "speelcz/hero",
   "title": "SPEEL Hero",
   "description": "Úvodní blok pro hlavní sdělení stránky.",
-  "category": "design",
+  "category": "speelcz",
   "icon": "cover-image",
   "textdomain": "speelcz",
   "attributes": {
