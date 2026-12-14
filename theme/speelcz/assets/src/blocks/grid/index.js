@@ -12,7 +12,8 @@ registerBlockType(metadata, {
     const gap = Math.min(120, Math.max(0, Number(attributes.gap) || 0));
     const blockProps = useBlockProps({
       className: `speel-grid--${attributes.variant}`,
-      style: attributes.variant === 'gap' ? { '--speel-grid-gap': `${gap}px` } : undefined,
+      // The default gap (40 px) is left to the stylesheet, which widens it on large screens.
+      style: attributes.variant === 'gap' && gap !== 40 ? { '--speel-grid-gap': `${gap}px` } : undefined,
     });
     const innerBlocksProps = useInnerBlocksProps(blockProps, {
       allowedBlocks,

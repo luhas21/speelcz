@@ -15,6 +15,7 @@
 @import "./timeline.css";
 @import "./separator.css";
 @import "./quote.css";
+@import "./wide.css";
 
 @source "../../../**/*.php";
 @source "../**/*.{js,jsx}";

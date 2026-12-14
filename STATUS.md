@@ -37,6 +37,10 @@ kroku. Postup práce a vydávání popisuje [README.md](README.md).
   bílé logo společné s modrou hlavičkou (`inc/footer.php`,
   `assets/src/css/footer.css`). Odkazy mají šipku z Figmy, při najetí `//`
   a modrý text podle návrhu designérky. Kontakty se zadávají jen do widgetů, ne do kódu.
+- Velké monitory (od 1920 px, `assets/src/css/wide.css`): obsah 1680 px, logo a
+  přepínač jazyka na okraji obsahu, mezery 24 → 32 px a 40 → 56 px (proměnné
+  `--speel-space-md` a `--speel-space-lg`), odstavce nejvýše 70 znaků. Časová osa vyplní
+  své místo, je vystředěná a čárky mají celé pixely. Čeká na schválení designérkou.
 - Přepínač varianty má vlastní skript `page-variant.js` (jen v editoru stránek).
 - Šablona se základními stránkami (index, stránka, 404) a hlavním menu.
 - Mřížka a buňka (`blocks/grid/`, `blocks/grid-item/`, `assets/src/css/grid.css`):

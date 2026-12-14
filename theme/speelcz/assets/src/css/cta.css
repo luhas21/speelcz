@@ -18,7 +18,7 @@
   gap: 16px 64px;
   align-self: stretch;
   min-height: 123px;
-  padding: 24px 120px 24px 48px;
+  padding: var(--speel-space-md) 120px var(--speel-space-md) 48px;
   background: var(--speel-cta-bg);
   border: 1px solid var(--speel-cta-line);
   box-shadow: 0 4px 18px rgb(0 0 0 / 17%);
