@@ -2,7 +2,7 @@
  * Site footer, dark in both page variants. Markup: footer.php and inc/footer.php.
  */
 .site-footer {
-  padding: 40px 1.5rem;
+  padding: var(--speel-space-lg) 1.5rem;
   color: var(--wp--preset--color--neutral-03);
   background: var(--wp--preset--color--tint-07);
   font-family: var(--wp--preset--font-family--heading);
@@ -14,7 +14,7 @@
 .site-footer__inner {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--speel-space-lg);
   width: min(100%, var(--wp--style--global--content-size));
   margin: 0 auto;
 }
@@ -26,9 +26,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px 120px;
+  gap: var(--speel-space-md) 120px;
   min-height: 160px;
-  padding: 24px 64px;
+  padding: var(--speel-space-md) 64px;
   border: 1px solid var(--wp--preset--color--tint-04);
 }
 
@@ -47,8 +47,8 @@
 .site-footer__columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px;
-  padding: 0 24px;
+  gap: var(--speel-space-lg);
+  padding: 0 var(--speel-space-md);
   overflow-wrap: break-word;
 }
 
@@ -107,7 +107,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 40px;
+  padding-top: var(--speel-space-lg);
   color: var(--wp--preset--color--neutral-04);
   border-top: 1px solid var(--wp--preset--color--tint-06);
   font-family: var(--wp--preset--font-family--body);

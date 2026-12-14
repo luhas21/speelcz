@@ -14,7 +14,8 @@ $variant = $attributes['variant'] === 'gap' ? 'gap' : 'lines';
 $gap = min(120, max(0, (int) $attributes['gap']));
 $wrapper = get_block_wrapper_attributes([
 	'class' => 'speel-grid--' . $variant,
-	'style' => $variant === 'gap' ? '--speel-grid-gap:' . $gap . 'px' : '',
+	// The default gap (40 px) is left to the stylesheet, which widens it on large screens.
+	'style' => $variant === 'gap' && $gap !== 40 ? '--speel-grid-gap:' . $gap . 'px' : '',
 ]);
 ?>
 <div <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by core. ?>>

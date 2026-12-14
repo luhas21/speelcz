@@ -6,11 +6,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.wp-block-speelcz-grid.speel-grid--gap { gap: var(--speel-grid-gap, 40px); }
+.wp-block-speelcz-grid.speel-grid--gap { gap: var(--speel-grid-gap, var(--speel-space-lg)); }
 
 /* The 1px gap is filled by the cell outlines, so empty places stay without lines. */
 .wp-block-speelcz-grid.speel-grid--lines { gap: 1px; padding: 1px; }
-.speel-grid--lines > .wp-block-speelcz-grid-item { padding: 24px; outline: 1px solid var(--speel-color-divider); }
+.speel-grid--lines > .wp-block-speelcz-grid-item { padding: var(--speel-space-md); outline: 1px solid var(--speel-color-divider); }
 
 .wp-block-speelcz-grid > .wp-block-speelcz-grid-item {
   display: flex;
@@ -40,7 +40,7 @@
 .wp-block-speelcz-grid > .speel-row-12 { grid-row: span 12; }
 
 /* Frame chosen on the cell itself, whatever the grid does. */
-.wp-block-speelcz-grid > .wp-block-speelcz-grid-item.speel-border-on { padding: 24px; outline: 1px solid var(--speel-color-divider); }
+.wp-block-speelcz-grid > .wp-block-speelcz-grid-item.speel-border-on { padding: var(--speel-space-md); outline: 1px solid var(--speel-color-divider); }
 .wp-block-speelcz-grid > .wp-block-speelcz-grid-item.speel-border-off { outline: 0; }
 
 .wp-block-speelcz-grid > .speel-align-top { justify-content: flex-start; }

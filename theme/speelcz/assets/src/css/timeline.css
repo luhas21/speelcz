@@ -81,15 +81,27 @@
     --speel-year-gap: 20px;
     --speel-tick-open: 80px;
     --speel-tick-up: 12px;
-    /* One ruler slot (about 10.5 px at 996 px): a whole number of slots per milestone and 2 at each end. */
-    --speel-slot: calc(100% / (var(--speel-timeline-slots, 18) * var(--speel-timeline-count) + 4));
-    padding: 64px clamp(24px, 8.5%, 102px) 0;
+    /*
+     * One ruler slot (about 10.5 px at 996 px): a whole number of slots per milestone and 2 at each end.
+     * The slot is a whole number of pixels, so every small tick and every milestone tick lands on the
+     * same pixel at any screen width. The block fills its place whatever it sits in (a row group, a cell).
+     */
+    --speel-slot: round(down, calc(100cqw / (var(--speel-timeline-slots, 18) * var(--speel-timeline-count) + 4)), 1px);
+    --speel-ruler: calc(var(--speel-slot) * (var(--speel-timeline-slots, 18) * var(--speel-timeline-count) + 4));
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+    padding: 64px clamp(24px, round(down, 8.5%, 1px), 102px) 0;
   }
 
   .js .wp-block-speelcz-timeline:not(.is-editing) .speel-timeline__list {
     flex-direction: row;
     gap: 0;
     min-height: 20rem;
+    width: var(--speel-ruler);
+    max-width: 100%;
+    margin-left: round(down, calc((100cqw - var(--speel-ruler)) / 2), 1px);
     padding-inline: calc(2 * var(--speel-slot));
   }
 
@@ -106,9 +118,8 @@
     /* A repeating gradient, not a tiled background: the browser rounds the size of a tile to whole
        pixels, which moves the small ticks away from the milestone ticks along the ruler. */
     background: repeating-linear-gradient(90deg,
-      var(--speel-timeline-ruler) 0 0.5px,
-      transparent 0.5px calc(var(--speel-slot) - 0.5px),
-      var(--speel-timeline-ruler) calc(var(--speel-slot) - 0.5px) var(--speel-slot));
+      var(--speel-timeline-ruler) 0 1px,
+      transparent 1px var(--speel-slot));
     mask-image: linear-gradient(90deg,
       rgb(0 0 0 / 25%) 0 4.22%, rgb(0 0 0 / 50%) 4.22% 8.45%, rgb(0 0 0 / 75%) 8.45% 11.6%,
       #000 11.6% 88.4%,

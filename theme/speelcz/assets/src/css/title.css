@@ -138,7 +138,7 @@
   .wp-block-speelcz-title .speel-title__below {
     grid-column: 1 / -1;
     margin-left: calc(min(var(--speel-offset, 100px), 8vw) * (var(--speel-rows, 1) - 1));
-    padding-inline: 40px;
+    padding-inline: var(--speel-space-lg);
     text-align: justify;
   }
 }

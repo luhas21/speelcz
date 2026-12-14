@@ -1,0 +1,46 @@
+/*
+ * Large office monitors: one breakpoint from 1920 px up, the same for every wider screen.
+ * The container grows from 1200 to 1680 px and the two spacings used all over the theme grow
+ * with it (24 -> 32 px and 40 -> 56 px). Font sizes stay as they are.
+ */
+:root {
+  --speel-space-md: 24px;
+  --speel-space-lg: 40px;
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --speel-space-md: 32px;
+    --speel-space-lg: 56px;
+  }
+
+  /* Variables on body override the ones theme.json puts on :root, whatever the stylesheet order. */
+  body,
+  .editor-styles-wrapper {
+    --wp--style--global--content-size: 1680px;
+    --wp--style--global--wide-size: 1680px;
+    --wp--preset--spacing--40: var(--speel-space-md);
+    --wp--preset--spacing--50: var(--speel-space-lg);
+  }
+
+  /* Core prints the block gap from theme.json as a fixed number, so the layouts are set here. */
+  :root:root :where(.is-layout-flow, .is-layout-constrained) > * + * {
+    margin-block-start: var(--speel-space-lg);
+  }
+
+  /* Logo and language switcher sit on the edges of the content, not 80 px from the screen. */
+  .site-header {
+    padding-inline: max(80px, calc((100% - var(--wp--style--global--content-size)) / 2));
+  }
+
+  /* The ruler of the timeline keeps its proportions (8.5 % on each side) instead of stopping at 102 px. */
+  .js .wp-block-speelcz-timeline:not(.is-editing) {
+    padding-inline: round(down, 8.5%, 1px);
+  }
+
+  /* Paragraphs do not stretch over a wide box into very long lines. */
+  .site-main :where(p, ul, ol),
+  .wp-block-speelcz-grid-item > :is(p, ul, ol) {
+    max-width: 70ch;
+  }
+}
